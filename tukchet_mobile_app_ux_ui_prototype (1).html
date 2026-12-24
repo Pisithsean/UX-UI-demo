@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ទុកចិត្ត (TukChet) - Safe Marketplace Prototype</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Kantumruy Pro for crisp Khmer UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Kantumruy Pro', sans-serif;
+      background: radial-gradient(circle at top left, #e0edff 0%, #f1f5f9 45%, #dbeafe 100%);
+    }
+    /* Custom scrollbar for mobile frame */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fadeIn {
+      animation: fadeIn 0.22s ease-out forwards;
+    }
+    .qr-pattern {
+      background-color: #ffffff;
+      background-image:
+        linear-gradient(45deg, #1e3a8a 25%, transparent 25%),
+        linear-gradient(-45deg, #1e3a8a 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #1e3a8a 75%),
+        linear-gradient(-45deg, transparent 75%, #1e3a8a 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-6 text-slate-800">
+
+  <!-- Main Presentation Wrapper -->
+  <div class="w-full max-w-5xl flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-10">
+
+    <!-- Side Presentation Notes (Desktop) -->
+    <div class="hidden lg:flex flex-col max-w-xs space-y-4">
+      <div class="inline-flex items-center gap-2 bg-white/90 backdrop-blur border border-blue-200 text-blue-800 px-3.5 py-1.5 rounded-full text-xs font-semibold w-fit shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse"></span>
+        Interactive UX/UI Prototype
+      </div>
+      <h1 class="text-3xl font-bold text-slate-900 leading-tight">
+        ទុកចិត្ត <span class="text-blue-600">TukChet</span>
+      </h1>
+      <p class="text-sm text-slate-600 leading-relaxed">
+        កម្មវិធីទិញ-លក់ទំនិញដោយសុវត្ថិភាព និងទំនុកចិត្តខ្ពស់នៅកម្ពុជា។ រាល់អ្នកលក់ត្រូវបានផ្ទៀងផ្ទាត់អត្តសញ្ញាណ និងការទូទាត់ទាំងអស់ឆ្លងកាត់ <b>QR របស់ App</b>។
+      </p>
+
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
+        <div class="text-xs font-bold text-blue-900 uppercase tracking-wider">គោលការណ៍ពណ៌ (Brand Colors)</div>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-600 shadow-inner"></div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">ពណ៌ខៀវ (#0D6EFD / #1E40AF)</div>
+            <div class="text-[11px] text-slate-500">តំណាងឱ្យសុវត្ថិភាព និងទំនុកចិត្ត</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-white border border-slate-200 shadow-inner"></div>
+          <div>
+            <div class="text-xs font-bold text-slate-800">ពណ៌ស (#FFFFFF)</div>
+            <div class="text-[11px] text-slate-500">តំណាងឱ្យភាពស្មោះត្រង់ និងបរិសុទ្ធ</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-4 space-y-2 text-xs text-blue-900">
+        <div class="font-bold flex items-center gap-1.5">
+          <i class="fa-solid fa-lightbulb text-blue-600"></i> សាកល្បងលំហូរការងារ (Try the Flow):
+        </div>
+        <ol class="list-decimal list-inside space-y-1 text-[11px] leading-relaxed text-blue-800">
+          <li>ចុចលើ <b>ប្រភេទទំនិញ</b> ឬ <b>Show More</b> លើទំព័រដើម</li>
+          <li>សាកល្បង <b>Sort / Location / Price / Condition</b> និង <b>ម៉ូដែល</b></li>
+          <li>ចុចប៊ូតុង <b>"មើល"</b> លើកាតទំនិញ ដើម្បីមើលព័ត៌មានអ្នកលក់</li>
+          <li>ចូល <b>ជជែក</b> ប្ដូរ <b>អ្នកទិញ / អ្នកលក់</b> និងសាកល្បង <b>QR App</b></li>
+        </ol>
+      </div>
+    </div>
+
+    <!-- Realistic Mobile Phone Frame -->
+    <div class="relative w-full max-w-[390px] h-[812px] bg-slate-900 rounded-[48px] p-[11px] shadow-[0_25px_70px_-15px_rgba(30,64,175,0.35)] border-[3px] border-slate-800 flex flex-col">
+      <!-- Side Hardware Buttons (Decorative) -->
+      <div class="hidden sm:block absolute -left-[4px] top-28 w-[3px] h-10 bg-slate-700 rounded-l"></div>
+      <div class="hidden sm:block absolute -left-[4px] top-44 w-[3px] h-14 bg-slate-700 rounded-l"></div>
+      <div class="hidden sm:block absolute -right-[4px] top-36 w-[3px] h-16 bg-slate-700 rounded-r"></div>
+
+      <!-- Inner Phone Screen Container -->
+      <div class="relative w-full h-full bg-[#F4F7FC] rounded-[38px] overflow-hidden flex flex-col">
+
+        <!-- Status Bar & Dynamic Island -->
+        <div class="bg-blue-700 text-white px-6 pt-2.5 pb-1.5 flex items-center justify-between text-[11px] font-medium shrink-0 z-20 relative">
+          <span>21:09</span>
+          <div class="w-24 h-5 bg-slate-900 rounded-full mx-auto absolute left-1/2 -translate-x-1/2 top-2"></div>
+          <div class="flex items-center gap-1.5">
+            <i class="fa-solid fa-signal text-[10px]"></i>
+            <i class="fa-solid fa-wifi text-[10px]"></i>
+            <i class="fa-solid fa-battery-full text-xs"></i>
+          </div>
+        </div>
+
+        <!-- Toast / Notification Banner -->
+        <div id="toast" class="hidden absolute top-14 left-4 right-4 z-[60] bg-slate-900/95 text-white text-xs px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 animate-fadeIn">
+          <i id="toast-icon" class="fa-solid fa-circle-check text-emerald-400 text-base shrink-0"></i>
+          <span id="toast-msg" class="leading-snug"></span>
+        </div>
+
+        <!-- Main Flex Content Area (All Screens Live Here) -->
+        <div id="screen-container" class="flex-1 min-h-0 flex flex-col overflow-hidden relative">
+
+          <!-- ==================== SCREEN 1: HOME (ទំព័រដើម) ==================== -->
+          <div id="screen-home" class="flex-1 overflow-y-auto no-scrollbar animate-fadeIn pb-5">
+            <!-- Header Gradient -->
+            <div class="bg-gradient-to-br from-blue-700 via-blue-600 to-blue-800 text-white px-4 pt-3 pb-6 rounded-b-[28px] shadow-md">
+              <div class="flex items-center justify-between mb-3.5">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-10 h-10 rounded-xl bg-white text-blue-700 flex items-center justify-center shadow-sm">
+                    <i class="fa-solid fa-shield-halved text-xl"></i>
+                  </div>
+                  <div>
+                    <h1 class="text-base font-bold leading-none">ទុកចិត្ត <span class="text-blue-200 font-medium text-xs">TukChet</span></h1>
+                    <p class="text-[10px] text-blue-100 mt-1 flex items-center gap-1">
+                      <i class="fa-solid fa-location-dot text-[9px]"></i> ភ្នំពេញ, កម្ពុជា
+                    </p>
+                  </div>
+                </div>
+                <button onclick="showToast('អ្នកមិនមានសារជូនដំណឹងថ្មីទេ', 'info')" title="សារជូនដំណឹង" class="relative w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                  <i class="fa-regular fa-bell text-base"></i>
+                  <span class="absolute top-2 right-2.5 w-2 h-2 bg-amber-400 rounded-full border border-blue-700"></span>
+                </button>
+              </div>
+
+              <!-- Search Bar -->
+              <form onsubmit="handleHomeSearch(event)" class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input
+                  id="home-search-input"
+                  type="text"
+                  placeholder="ស្វែងរកទំនិញ ឬអ្នកលក់ដែលផ្ទៀងផ្ទាត់..."
+                  class="w-full bg-white text-slate-800 text-xs pl-9 pr-16 py-3 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-300"
+                />
+                <button type="submit" class="absolute right-1.5 top-1/2 -translate-y-1/2 bg-blue-600 text-white text-[10px] font-bold px-3 py-1.5 rounded-xl hover:bg-blue-700 transition">
+                  ស្វែងរក
+                </button>
+              </form>
+            </div>
+
+            <!-- Main Information Banner -->
+            <div class="px-4 -mt-3">
+              <div class="bg-gradient-to-r from-white via-blue-50/70 to-white border border-blue-200 rounded-2xl p-4 shadow-sm flex items-center gap-3.5">
+                <div class="w-12 h-12 rounded-2xl bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <i class="fa-solid fa-hand-holding-heart text-xl"></i>
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="inline-flex items-center gap-1 bg-emerald-100 text-emerald-700 text-[9px] font-bold px-2 py-0.5 rounded-full mb-1">
+                    <i class="fa-solid fa-sparkles"></i> ព័ត៌មានសំខាន់
+                  </div>
+                  <div class="text-xs font-bold text-blue-950 leading-snug">ទិញ-លក់ដោយទំនុកចិត្ត 100%</div>
+                  <div class="text-[10.5px] text-slate-600 leading-snug mt-0.5">
+                    <span class="text-emerald-600 font-bold">0% ថ្លៃសេវា</span> សម្រាប់អ្នកលក់ • ទូទាត់តាម <b>QR របស់ App</b>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 Information Mini Cards -->
+            <div class="px-4 mt-4">
+              <div class="grid grid-cols-4 gap-2">
+                <button onclick="showToast('រាល់អ្នកលក់ត្រូវបានផ្ទៀងផ្ទាត់ធនាគារ និងអត្តសញ្ញាណពិត', 'info')" class="bg-white rounded-2xl p-2.5 text-center border border-slate-100 shadow-sm hover:border-blue-200 transition flex flex-col items-center justify-center gap-1.5">
+                  <div class="w-9 h-9 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center">
+                    <i class="fa-solid fa-building-columns text-sm"></i>
+                  </div>
+                  <span class="text-[9.5px] font-bold text-slate-700 leading-tight">ធនាគារពិត</span>
+                </button>
+                <button onclick="showToast('ទូទាត់តាម QR របស់ App ដើម្បីការពារប្រាក់ 100%', 'info')" class="bg-white rounded-2xl p-2.5 text-center border border-slate-100 shadow-sm hover:border-blue-200 transition flex flex-col items-center justify-center gap-1.5">
+                  <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <i class="fa-solid fa-qrcode text-sm"></i>
+                  </div>
+                  <span class="text-[9.5px] font-bold text-slate-700 leading-tight">QR App</span>
+                </button>
+                <button onclick="showToast('អ្នកលក់អាចលក់ទំនិញដោយឥតគិតថ្លៃសេវា 0%', 'info')" class="bg-white rounded-2xl p-2.5 text-center border border-slate-100 shadow-sm hover:border-blue-200 transition flex flex-col items-center justify-center gap-1.5">
+                  <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <i class="fa-solid fa-percent text-sm"></i>
+                  </div>
+                  <span class="text-[9.5px] font-bold text-slate-700 leading-tight">0% សេវា</span>
+                </button>
+                <button onclick="switchTab('orders')" class="bg-white rounded-2xl p-2.5 text-center border border-slate-100 shadow-sm hover:border-blue-200 transition flex flex-col items-center justify-center gap-1.5">
+                  <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <i class="fa-solid fa-truck-fast text-sm"></i>
+                  </div>
+                  <span class="text-[9.5px] font-bold text-slate-700 leading-tight">ដឹកជញ្ជូន</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Section Heading: ប្រភេទទំនិញ -->
+            <div class="px-4 mt-5 mb-2.5 flex items-center justify-between">
+              <h2 class="text-sm font-bold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-layer-group text-blue-600 text-xs"></i> ប្រភេទទំនិញ
+              </h2>
+              <button onclick="openAllCategoriesSheet()" class="text-[10.5px] text-blue-600 font-semibold hover:underline flex items-center gap-1">
+                មើលបន្ថែម <i class="fa-solid fa-chevron-right text-[9px]"></i>
+              </button>
+            </div>
+
+            <!-- 3x2 Category Grid (5 Categories + 1 Show More Box ONLY) -->
+            <div class="px-4 grid grid-cols-3 gap-2.5">
+              <button onclick="openCategory('electronics')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:border-blue-300 hover:shadow transition flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
+                  <i class="fa-solid fa-laptop text-xl"></i>
+                </div>
+                <span class="text-[10.5px] font-bold text-slate-800 leading-tight">អេឡិចត្រូនិក</span>
+              </button>
+              <button onclick="openCategory('fashion')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:border-blue-300 hover:shadow transition flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center group-hover:scale-105 transition">
+                  <i class="fa-solid fa-shirt text-xl"></i>
+                </div>
+                <span class="text-[10.5px] font-bold text-slate-800 leading-tight">សម្លៀកបំពាក់</span>
+              </button>
+              <button onclick="openCategory('accessories')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:border-blue-300 hover:shadow transition flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+                  <i class="fa-solid fa-headphones text-xl"></i>
+                </div>
+                <span class="text-[10.5px] font-bold text-slate-800 leading-tight">គ្រឿងបន្លាស់</span>
+              </button>
+              <button onclick="openCategory('phones')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:border-blue-300 hover:shadow transition flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-12 h-12 rounded-2xl bg-violet-50 text-violet-600 flex items-center justify-center group-hover:scale-105 transition">
+                  <i class="fa-solid fa-mobile-screen-button text-xl"></i>
+                </div>
+                <span class="text-[10.5px] font-bold text-slate-800 leading-tight">ទូរស័ព្ទ &amp; ថេប្លេត</span>
+              </button>
+              <button onclick="openCategory('shoes')" class="bg-white rounded-2xl p-3 border border-slate-100 shadow-sm hover:border-blue-300 hover:shadow transition flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition">
+                  <i class="fa-solid fa-shoe-prints text-xl"></i>
+                </div>
+                <span class="text-[10.5px] font-bold text-slate-800 leading-tight">ស្បែកជើង</span>
+              </button>
+              <button onclick="openAllCategoriesSheet()" class="bg-blue-50/80 rounded-2xl p-3 border border-dashed border-blue-300 shadow-sm hover:bg-blue-100 hover:border-blue-400 transition flex flex-col items-center justify-center text-center gap-2 group">
+                <div class="w-12 h-12 rounded-2xl bg-white text-blue-600 flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+                  <i class="fa-solid fa-border-all text-xl"></i>
+                </div>
+                <span class="text-[10.5px] font-bold text-blue-700 leading-tight">Show More</span>
+              </button>
+            </div>
+
+            <!-- Quick Featured Prompt -->
+            <div class="px-4 mt-5">
+              <div onclick="openCategory('all')" class="bg-white border border-blue-100 rounded-2xl p-3.5 shadow-sm flex items-center justify-between cursor-pointer hover:border-blue-300 transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+                    <i class="fa-solid fa-fire text-sm"></i>
+                  </div>
+                  <div>
+                    <div class="text-xs font-bold text-slate-900">ទំនិញពេញនិយមផ្ទៀងផ្ទាត់រួច</div>
+                    <div class="text-[10px] text-slate-500">ចុចដើម្បីមើលបញ្ជីទំនិញ និងតម្រង</div>
+                  </div>
+                </div>
+                <i class="fa-solid fa-arrow-right text-blue-600 text-xs"></i>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== SCREEN 2: CATEGORY / PRODUCT LISTING ==================== -->
+          <div id="screen-category" class="hidden flex-1 overflow-y-auto no-scrollbar animate-fadeIn pb-5">
+            <!-- Sticky Top Header -->
+            <div class="sticky top-0 z-10 bg-white border-b border-slate-100 px-4 pt-3 pb-3 shadow-sm space-y-2.5">
+              <div class="flex items-center gap-2.5">
+                <button onclick="switchTab('home')" title="ត្រឡប់ក្រោយ" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 shrink-0 transition">
+                  <i class="fa-solid fa-arrow-left text-sm"></i>
+                </button>
+                <div class="relative flex-1">
+                  <i class="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                  <input
+                    id="category-search-input"
+                    type="text"
+                    oninput="renderCategoryProducts()"
+                    placeholder="ស្វែងរកក្នុងប្រភេទនេះ..."
+                    class="w-full bg-slate-100 text-slate-800 text-xs pl-8 pr-3 py-2.5 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition"
+                  />
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between">
+                <h2 id="category-title" class="text-base font-bold text-slate-900">ប្រភេទទំនិញទាំងអស់</h2>
+                <span id="category-count" class="text-[10.5px] font-semibold text-blue-600 bg-blue-50 px-2.5 py-0.5 rounded-full">6 ទំនិញ</span>
+              </div>
+
+              <!-- 4 Filter Buttons Row -->
+              <div class="grid grid-cols-4 gap-1.5">
+                <button onclick="openFilterSheet('sort')" id="filter-sort" class="bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 hover:border-blue-300 transition">
+                  <span class="flex items-center gap-1 truncate">
+                    <i class="fa-solid fa-arrow-up-wide-short text-[9px] text-blue-600 shrink-0"></i>
+                    <span id="label-sort" class="truncate">Sort</span>
+                  </span>
+                  <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 shrink-0"></i>
+                </button>
+                <button onclick="openFilterSheet('location')" id="filter-location" class="bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 hover:border-blue-300 transition">
+                  <span class="flex items-center gap-1 truncate">
+                    <i class="fa-solid fa-location-dot text-[9px] text-blue-600 shrink-0"></i>
+                    <span id="label-location" class="truncate">Location</span>
+                  </span>
+                  <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 shrink-0"></i>
+                </button>
+                <button onclick="openFilterSheet('price')" id="filter-price" class="bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 hover:border-blue-300 transition">
+                  <span class="flex items-center gap-1 truncate">
+                    <i class="fa-solid fa-tag text-[9px] text-blue-600 shrink-0"></i>
+                    <span id="label-price" class="truncate">Price</span>
+                  </span>
+                  <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 shrink-0"></i>
+                </button>
+                <button onclick="openFilterSheet('condition')" id="filter-condition" class="bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 hover:border-blue-300 transition">
+                  <span class="flex items-center gap-1 truncate">
+                    <i class="fa-solid fa-star text-[9px] text-blue-600 shrink-0"></i>
+                    <span id="label-condition" class="truncate">Condition</span>
+                  </span>
+                  <i class="fa-solid fa-chevron-down text-[8px] text-slate-400 shrink-0"></i>
+                </button>
+              </div>
+
+              <!-- Reset Active Filters Button -->
+              <div id="reset-filters-bar" class="hidden pt-0.5 flex justify-end">
+                <button onclick="resetAllFilters()" class="text-[10px] font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition">
+                  <i class="fa-solid fa-rotate-left text-[9px]"></i> កំណត់ឡើងវិញ (Reset Filters)
+                </button>
+              </div>
+            </div>
+
+            <!-- Sub-categories / Models Row -->
+            <div class="px-4 pt-3 pb-2">
+              <div class="flex items-center justify-between mb-2">
+                <div class="text-[10.5px] font-bold text-slate-500">ប្រភេទម៉ូដែលនៃទំនិញ៖</div>
+                <button onclick="openAllCategoriesSheet()" class="text-[10px] font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 border border-blue-200 px-2.5 py-1 rounded-full flex items-center gap-1 transition">
+                  <i class="fa-solid fa-layer-group text-[9px]"></i>
+                  <span>បន្ថែម</span>
+                </button>
+              </div>
+              <div id="subcategory-row" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- Product List Cards -->
+            <div id="category-product-list" class="px-4 space-y-3 mt-1 pb-4">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- ==================== SCREEN 3: PRODUCT DETAIL & VERIFIED SELLER ==================== -->
+          <div id="screen-detail" class="hidden flex-1 overflow-y-auto no-scrollbar animate-fadeIn pb-5">
+            <!-- Top Bar -->
+            <div class="sticky top-0 z-10 bg-white/95 backdrop-blur px-4 py-3 flex items-center justify-between border-b border-slate-100">
+              <button onclick="goBackFromDetail()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700">
+                <i class="fa-solid fa-arrow-left text-xs"></i>
+              </button>
+              <span class="text-sm font-bold text-slate-800">ព័ត៌មានទំនិញ និងអ្នកលក់</span>
+              <button onclick="showToast('បានចម្លងតំណភ្ជាប់ទំនិញ!', 'success')" class="w-8 h-8 rounded-full bg-slate-100 flex items-center justify-center text-slate-700">
+                <i class="fa-solid fa-share-nodes text-xs"></i>
+              </button>
+            </div>
+
+            <!-- Product Image -->
+            <div class="relative bg-white">
+              <img id="detail-img" src="" alt="Product" class="w-full h-56 object-cover" />
+              <div class="absolute bottom-3 left-3 bg-blue-700/90 backdrop-blur text-white text-[10px] font-semibold px-2.5 py-1 rounded-full flex items-center gap-1 shadow">
+                <i class="fa-solid fa-shield-halved"></i> ការពារដោយ Escrow QR របស់ App
+              </div>
+              <div class="absolute top-3 right-3 bg-emerald-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow">
+                0% ថ្លៃសេវាកម្ម
+              </div>
+            </div>
+
+            <div class="p-4 space-y-4">
+              <!-- Title & Price -->
+              <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                <div class="flex items-start justify-between gap-2">
+                  <h2 id="detail-title" class="text-base font-bold text-slate-900 leading-snug"></h2>
+                  <span id="detail-price" class="text-lg font-bold text-blue-600 shrink-0"></span>
+                </div>
+                <div class="flex items-center flex-wrap gap-2.5 mt-2 text-[11px] text-slate-500">
+                  <span><i class="fa-solid fa-location-dot text-blue-500 mr-1"></i><span id="detail-location"></span></span>
+                  <span><i class="fa-solid fa-star text-amber-400 mr-1"></i><span id="detail-rating"></span></span>
+                  <span id="detail-condition" class="bg-blue-50 text-blue-700 text-[9.5px] font-bold px-2 py-0.5 rounded-full"></span>
+                  <span id="detail-stock" class="bg-emerald-50 text-emerald-700 text-[9.5px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1"></span>
+                </div>
+                <p id="detail-desc" class="text-xs text-slate-600 leading-relaxed mt-3 pt-3 border-t border-slate-100"></p>
+              </div>
+
+              <!-- Verified Seller Card -->
+              <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-200">
+                <div class="flex items-center gap-2.5 mb-3">
+                  <img id="detail-seller-avatar" src="" alt="Seller" class="w-11 h-11 rounded-full object-cover border-2 border-blue-600" />
+                  <div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                      <span id="detail-seller-name" class="text-xs font-bold text-slate-900"></span>
+                      <span class="bg-blue-600 text-white text-[9px] px-1.5 py-0.5 rounded-full font-semibold">✓ ផ្ទៀងផ្ទាត់រួច</span>
+                    </div>
+                    <div class="text-[10px] text-slate-500 mt-0.5">សមាជិកតាំងពី 2024 • លក់ដោយឥតគិតថ្លៃ 0%</div>
+                  </div>
+                </div>
+
+                <div class="bg-blue-50/70 rounded-xl p-3 space-y-2 border border-blue-100">
+                  <div class="text-[11px] font-bold text-blue-900 mb-1">សម្គាល់សុវត្ថិភាពអ្នកលក់ (Verified KYC):</div>
+                  <div class="flex items-center gap-2 text-[11px] text-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
+                    <span><b>គណនីធនាគារពិតប្រាកដ</b> (ផ្ទៀងផ្ទាត់ឈ្មោះត្រូវគ្នា)</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px] text-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
+                    <span><b>រូបថតផ្ទាល់ខ្លួនពិតប្រាកដ</b> (Face Verification)</span>
+                  </div>
+                  <div class="flex items-center gap-2 text-[11px] text-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center shrink-0"><i class="fa-solid fa-check text-[10px]"></i></span>
+                    <span><b>ទីតាំងហាងពិតប្រាកដ</b> (<span id="detail-shop-address"></span>)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Action Buttons -->
+              <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button onclick="openChatWithCurrent()" class="bg-white border-2 border-blue-600 text-blue-700 font-bold text-xs py-3 rounded-2xl flex items-center justify-center gap-1.5 hover:bg-blue-50 transition shadow-sm">
+                  <i class="fa-regular fa-comment-dots text-sm"></i> ជជែកផ្ទាល់ក្នុង App
+                </button>
+                <button onclick="openPaymentModal()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-2xl flex items-center justify-center gap-1.5 transition shadow-md">
+                  <i class="fa-solid fa-qrcode text-sm"></i> ទិញតាម QR របស់ App
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== SCREEN 4A: CHAT LIST (បញ្ជីសារជជែក) ==================== -->
+          <div id="screen-chat-list" class="hidden flex-1 overflow-y-auto no-scrollbar animate-fadeIn pb-4">
+            <!-- Header -->
+            <div class="sticky top-0 z-10 bg-white border-b border-slate-100 px-4 pt-3 pb-3 shadow-sm">
+              <div class="flex items-center justify-between mb-2.5">
+                <h2 class="text-lg font-bold text-slate-900">ជជែក <span class="text-blue-600 text-xs font-medium">Chats</span></h2>
+                <button onclick="showToast('បង្កើតការសន្ទនាថ្មី', 'info')" title="សារថ្មី" class="w-9 h-9 rounded-full bg-blue-50 hover:bg-blue-100 text-blue-600 flex items-center justify-center transition">
+                  <i class="fa-regular fa-pen-to-square text-sm"></i>
+                </button>
+              </div>
+
+              <!-- Buyer / Seller Role Toggle Pill -->
+              <div class="bg-slate-100 p-1 rounded-2xl grid grid-cols-2 gap-1 mb-2.5">
+                <button id="chat-list-tab-buyer" onclick="setChatListRole('buyer')" class="py-2 rounded-xl text-[11px] font-bold transition bg-blue-600 text-white shadow-sm flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-user text-[10px]"></i>
+                  <span>អ្នកទិញ</span>
+                  <span id="badge-chat-buyer" class="bg-white/25 text-white text-[9px] px-1.5 py-0.5 rounded-full">4</span>
+                </button>
+                <button id="chat-list-tab-seller" onclick="setChatListRole('seller')" class="py-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5">
+                  <i class="fa-solid fa-store text-[10px]"></i>
+                  <span>អ្នកលក់</span>
+                  <span id="badge-chat-seller" class="bg-slate-200 text-slate-700 text-[9px] px-1.5 py-0.5 rounded-full">3</span>
+                </button>
+              </div>
+
+              <!-- Search Chats -->
+              <div class="relative">
+                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                <input
+                  id="chat-list-search"
+                  type="text"
+                  oninput="renderChatList()"
+                  placeholder="ស្វែងរកអ្នកលក់ ឬសារ..."
+                  class="w-full bg-slate-100 text-slate-800 text-xs pl-9 pr-4 py-2.5 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400 focus:bg-white transition"
+                />
+              </div>
+            </div>
+
+            <!-- Conversation List -->
+            <div id="chat-list-container" class="divide-y divide-slate-100 bg-white">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- ==================== SCREEN 4B: FULL-HEIGHT CHAT ROOM (ការសន្ទនាផ្ទាល់) ==================== -->
+          <div id="screen-chat" class="hidden flex-1 min-h-0 flex flex-col animate-fadeIn bg-[#F4F7FC]">
+            <!-- Chat Header -->
+            <div class="bg-white px-4 py-3 border-b border-slate-100 flex items-center justify-between gap-2 shrink-0">
+              <div class="flex items-center gap-2 min-w-0">
+                <button onclick="switchTab('chat-list')" title="ត្រឡប់ក្រោយ" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 shrink-0 transition">
+                  <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+                <img id="chat-seller-avatar" src="https://placehold.co/100x100/1E40AF/FFFFFF?text=S" class="w-9 h-9 rounded-full object-cover border border-blue-200 shrink-0" />
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1">
+                    <span id="chat-seller-name" class="text-xs font-bold text-slate-900 truncate">ហាង សុខា អេឡិចត្រូនិក</span>
+                    <i id="chat-seller-verified" class="fa-solid fa-circle-check text-blue-600 text-[10px] shrink-0"></i>
+                  </div>
+                  <div class="text-[10px] text-emerald-600 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> កំពុងអនឡាញ
+                  </div>
+                </div>
+              </div>
+              <!-- Buyer Action: Pay via QR -->
+              <button id="chat-buyer-action" onclick="openPaymentModal()" class="bg-blue-600 hover:bg-blue-700 text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shrink-0 transition">
+                <i class="fa-solid fa-qrcode"></i> ទិញឥឡូវ
+              </button>
+              <!-- Seller Action: Send Payment Offer -->
+              <button id="chat-seller-action" onclick="sendSellerOffer()" class="hidden bg-emerald-600 hover:bg-emerald-700 text-white text-[10px] font-semibold px-2.5 py-1.5 rounded-xl flex items-center gap-1 shrink-0 transition">
+                <i class="fa-solid fa-tag"></i> ផ្ញើសំណើបង់ប្រាក់
+              </button>
+            </div>
+
+            <!-- Buyer Safety Warning Banner -->
+            <div id="chat-safety-banner" class="bg-amber-50 border-b border-amber-200 px-3.5 py-2 flex items-start gap-2 shrink-0">
+              <i class="fa-solid fa-shield-cat text-amber-600 text-xs mt-0.5 shrink-0"></i>
+              <p class="text-[10.5px] text-amber-900 leading-snug">
+                <b>ដើម្បីសុវត្ថិភាព៖</b> សូមជជែក និងទូទាត់ប្រាក់តាមរយៈ <b>QR របស់ App</b> តែប៉ុណ្ណោះ។ កុំផ្ទេរប្រាក់ទៅ QR ផ្ទាល់ខ្លួនខាងក្រៅ App។
+              </p>
+            </div>
+
+            <!-- Seller Tip Banner -->
+            <div id="chat-seller-tip-banner" class="hidden bg-emerald-50 border-b border-emerald-200 px-3.5 py-2 flex items-start gap-2 shrink-0">
+              <i class="fa-solid fa-circle-info text-emerald-600 text-xs mt-0.5 shrink-0"></i>
+              <p class="text-[10.5px] text-emerald-900 leading-snug">
+                <b>ជំនួយអ្នកលក់៖</b> ចុច <b>"ផ្ញើសំណើបង់ប្រាក់"</b> ខាងលើដើម្បីឱ្យអ្នកទិញបង់ប្រាក់តាម <b>QR របស់ App</b> (0% ថ្លៃសេវា)។
+              </p>
+            </div>
+
+            <!-- Chat Messages Scroll Area -->
+            <div id="chat-messages" class="flex-1 min-h-0 overflow-y-auto no-scrollbar p-4 space-y-3 bg-[#F4F7FC]">
+              <!-- Populated by JS -->
+            </div>
+
+            <!-- Quick Reply Pills (Buyer) -->
+            <div id="chat-quick-buyer" class="px-3 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+              <button onclick="sendQuickReply('តើទំនិញនេះនៅមានស្តុកទេបង?')" class="shrink-0 bg-blue-50 text-blue-700 text-[10px] font-medium px-3 py-1.5 rounded-full border border-blue-100">នៅមានស្តុកទេ?</button>
+              <button onclick="sendQuickReply('អាចដឹកជញ្ជូនថ្ងៃនេះបានទេ?')" class="shrink-0 bg-blue-50 text-blue-700 text-[10px] font-medium px-3 py-1.5 rounded-full border border-blue-100">ដឹកថ្ងៃនេះបានទេ?</button>
+              <button onclick="sendQuickReply('ខ្ញុំនឹងបង់តាម QR របស់ App ឥឡូវនេះ')" class="shrink-0 bg-blue-50 text-blue-700 text-[10px] font-medium px-3 py-1.5 rounded-full border border-blue-100">បង់តាម QR App</button>
+            </div>
+
+            <!-- Quick Reply Pills (Seller) -->
+            <div id="chat-quick-seller" class="hidden px-3 py-2 bg-white border-t border-slate-100 flex items-center gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+              <button onclick="sendQuickReply('មានស្តុកស្រាប់បង! អាចកុម្ម៉ង់បាន')" class="shrink-0 bg-emerald-50 text-emerald-700 text-[10px] font-medium px-3 py-1.5 rounded-full border border-emerald-200">មានស្តុកស្រាប់បង!</button>
+              <button onclick="sendQuickReply('អរគុណបងសម្រាប់ការកុម្ម៉ង់')" class="shrink-0 bg-emerald-50 text-emerald-700 text-[10px] font-medium px-3 py-1.5 rounded-full border border-emerald-200">អរគុណសម្រាប់ការកុម្ម៉ង់</button>
+              <button onclick="sendQuickReply('ខ្ញុំកំពុងរៀបចំវេចខ្ចប់ជូនបង')" class="shrink-0 bg-emerald-50 text-emerald-700 text-[10px] font-medium px-3 py-1.5 rounded-full border border-emerald-200">កំពុងរៀបចំវេចខ្ចប់ជូន</button>
+            </div>
+
+            <!-- Toggleable Emoji Picker Panel -->
+            <div id="emoji-picker" class="hidden px-3 py-2.5 bg-white border-t border-slate-100 shrink-0 animate-fadeIn">
+              <div class="grid grid-cols-8 gap-1.5 text-center">
+                <button type="button" onclick="appendEmoji('😊')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">😊</button>
+                <button type="button" onclick="appendEmoji('👍')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">👍</button>
+                <button type="button" onclick="appendEmoji('❤️')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">❤️</button>
+                <button type="button" onclick="appendEmoji('🙏')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">🙏</button>
+                <button type="button" onclick="appendEmoji('😂')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">😂</button>
+                <button type="button" onclick="appendEmoji('🔥')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">🔥</button>
+                <button type="button" onclick="appendEmoji('✅')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">✅</button>
+                <button type="button" onclick="appendEmoji('📦')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">📦</button>
+                <button type="button" onclick="appendEmoji('💵')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">💵</button>
+                <button type="button" onclick="appendEmoji('🤝')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">🤝</button>
+                <button type="button" onclick="appendEmoji('😍')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">😍</button>
+                <button type="button" onclick="appendEmoji('💯')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">💯</button>
+                <button type="button" onclick="appendEmoji('✨')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">✨</button>
+                <button type="button" onclick="appendEmoji('📍')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">📍</button>
+                <button type="button" onclick="appendEmoji('🚚')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">🚚</button>
+                <button type="button" onclick="appendEmoji('🎉')" class="p-1.5 rounded-xl hover:bg-blue-50 text-lg transition">🎉</button>
+              </div>
+            </div>
+
+            <!-- Chat Input -->
+            <form onsubmit="handleSendMessage(event)" class="px-3 pt-2 pb-4 bg-white border-t border-slate-100 flex items-center gap-2 shrink-0">
+              <input type="file" id="chat-image-input" accept="image/*" class="hidden" onchange="handleImageUpload(event)" />
+              <button type="button" onclick="document.getElementById('chat-image-input').click()" title="ផ្ញើរូបភាព" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-blue-50 text-slate-600 hover:text-blue-600 flex items-center justify-center transition shrink-0">
+                <i class="fa-regular fa-image text-sm"></i>
+              </button>
+              <div class="relative flex-1 flex items-center">
+                <input
+                  id="chat-input"
+                  type="text"
+                  onfocus="hideEmojiPicker()"
+                  placeholder="សរសេរសារទៅកាន់អ្នកលក់..."
+                  class="w-full bg-slate-100 text-xs pl-3.5 pr-9 py-2.5 rounded-full focus:outline-none focus:ring-2 focus:ring-blue-400"
+                />
+                <button type="button" onclick="toggleEmojiPicker()" title="Emoji" class="absolute right-2.5 text-slate-500 hover:text-blue-600 flex items-center justify-center transition">
+                  <i class="fa-regular fa-face-smile text-base"></i>
+                </button>
+              </div>
+              <button type="submit" class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center shadow hover:bg-blue-700 transition shrink-0">
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- ==================== SCREEN 5: ORDER TRACKING & ESCROW PROOF ==================== -->
+          <div id="screen-orders" class="hidden flex-1 overflow-y-auto no-scrollbar animate-fadeIn pb-6">
+            <!-- Header -->
+            <div class="bg-blue-700 text-white px-4 pt-4 pb-5 rounded-b-[24px] shadow-sm">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h2 id="orders-header-title" class="text-base font-bold">ការទិញរបស់ខ្ញុំ (My Purchases)</h2>
+                  <p id="orders-header-subtitle" class="text-[10.5px] text-blue-100 mt-0.5">តាមដានទំនិញដែលអ្នកបានទិញ</p>
+                </div>
+                <span id="orders-header-badge" class="bg-white/20 text-white text-[10px] px-2.5 py-1 rounded-full font-semibold">Escrow ការពារ</span>
+              </div>
+
+              <!-- View Toggle: Buyer vs Seller -->
+              <div class="mt-4 bg-blue-900/50 p-1 rounded-2xl grid grid-cols-2 gap-1">
+                <button id="toggle-buyer" onclick="setOrderRole('buyer')" class="py-2 rounded-xl text-[11px] font-bold transition bg-white text-blue-700 shadow">
+                  <i class="fa-solid fa-user mr-1"></i> ទិដ្ឋភាពអ្នកទិញ
+                </button>
+                <button id="toggle-seller" onclick="setOrderRole('seller')" class="py-2 rounded-xl text-[11px] font-bold transition text-blue-100 hover:text-white">
+                  <i class="fa-solid fa-store mr-1"></i> ទិដ្ឋភាពអ្នកលក់
+                </button>
+              </div>
+            </div>
+
+            <div class="p-4 space-y-4">
+              <!-- ==================== BUYER VIEW PANEL (MY PURCHASES ONLY) ==================== -->
+              <div id="panel-buyer" class="space-y-4">
+                <!-- Buyer Order Summary Card -->
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-slate-100 space-y-2.5">
+                  <div class="flex items-center justify-between text-[10px] border-b border-slate-100 pb-2">
+                    <span class="font-bold text-slate-700 flex items-center gap-1">
+                      <i class="fa-solid fa-store text-blue-600"></i>
+                      <span id="buyer-order-seller">ហាង សុខា អេឡិចត្រូនិក</span>
+                      <i class="fa-solid fa-circle-check text-blue-600 text-[9px]"></i>
+                    </span>
+                    <span class="text-slate-400 font-medium">#TK-2026-8841</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <img id="order-product-img" src="https://placehold.co/600x400/DBEAFE/1E40AF?text=iPhone+15+Pro+Max" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-blue-50" />
+                    <div class="flex-1 min-w-0">
+                      <div id="order-product-title" class="text-xs font-bold text-slate-900 truncate">iPhone 15 Pro Max 256GB (Titanium)</div>
+                      <div class="text-[10px] text-slate-500 mt-0.5">បរិមាណ៖ 1 • ទូទាត់តាម QR App</div>
+                      <div class="flex items-center justify-between mt-1.5 gap-2">
+                        <span id="order-product-price" class="text-xs font-bold text-blue-600">$899.00</span>
+                        <span id="buyer-status-badge" class="text-[9.5px] px-2 py-0.5 rounded-full font-semibold bg-blue-100 text-blue-800 truncate">កំពុងដឹកជញ្ជូន</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Clean 4-Step Buyer Delivery Timeline (No Internal Seller Actions) -->
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                  <h3 class="text-xs font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+                    <i class="fa-solid fa-truck-fast text-blue-600"></i> ដំណើរការដឹកជញ្ជូនទំនិញ
+                  </h3>
+
+                  <div class="space-y-3.5 relative before:absolute before:left-[13px] before:top-2 before:bottom-2 before:w-[2px] before:bg-slate-200">
+                    <!-- Step 1 -->
+                    <div class="flex items-start gap-3 relative">
+                      <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 z-10 shadow-sm">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                      <div>
+                        <div class="text-xs font-bold text-slate-900">1. បានបង់ប្រាក់រួចរាល់ (Escrow ការពារ)</div>
+                        <div class="text-[10px] text-slate-500">ប្រាក់របស់អ្នកត្រូវបានការពារដោយ App ទុកចិត្ត</div>
+                      </div>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex items-start gap-3 relative">
+                      <div class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 z-10 shadow-sm">
+                        <i class="fa-solid fa-check"></i>
+                      </div>
+                      <div>
+                        <div class="text-xs font-bold text-slate-900">2. អ្នកលក់កំពុងរៀបចំទំនិញ</div>
+                        <div class="text-[10px] text-slate-500">ទំនិញត្រូវបានវេចខ្ចប់ និងប្រគល់ឱ្យក្រុមហ៊ុនដឹក</div>
+                      </div>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex items-start gap-3 relative">
+                      <div id="buyer-step3-icon" class="w-7 h-7 rounded-full bg-blue-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 z-10 shadow-sm">
+                        <i class="fa-solid fa-truck-fast text-[10px]"></i>
+                      </div>
+                      <div>
+                        <div id="buyer-step3-title" class="text-xs font-bold text-blue-700">3. កំពុងដឹកជញ្ជូន</div>
+                        <div class="text-[10px] text-slate-500">J&amp;T Tracking: <span class="font-bold text-slate-700">JT99284712KH</span></div>
+                      </div>
+                    </div>
+                    <!-- Step 4 -->
+                    <div class="flex items-start gap-3 relative">
+                      <div id="buyer-step4-icon" class="w-7 h-7 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center text-[11px] font-bold shrink-0 z-10">4</div>
+                      <div>
+                        <div id="buyer-step4-title" class="text-xs font-bold text-slate-400">4. បានទទួលទំនិញរួចរាល់</div>
+                        <div id="buyer-step4-desc" class="text-[10px] text-slate-400">សូមចុចបញ្ជាក់ក្រោយពេលទទួលបានទំនិញ</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Buyer Confirm Received Button -->
+                <button id="btn-confirm-received" onclick="confirmOrderReceived()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-circle-check"></i> បញ្ជាក់ថាបានទទួលទំនិញ
+                </button>
+              </div>
+
+              <!-- ==================== SELLER VIEW PANEL (MY SALES ONLY) ==================== -->
+              <div id="panel-seller" class="hidden space-y-4">
+                <!-- Seller Order Summary Card (Customer Order from User's Shop) -->
+                <div class="bg-white rounded-2xl p-3.5 shadow-sm border border-emerald-200 space-y-2.5">
+                  <div class="flex items-center justify-between text-[10px] border-b border-slate-100 pb-2">
+                    <span class="font-bold text-emerald-700 flex items-center gap-1">
+                      <i class="fa-solid fa-receipt"></i> ការកុម្ម៉ង់ពីភ្ញៀវ
+                    </span>
+                    <span class="text-slate-400 font-medium">#TK-2026-9012</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <img src="https://placehold.co/600x400/EFF6FF/1D4ED8?text=Leather+Bag" alt="Leather Bag" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-blue-50" />
+                    <div class="flex-1 min-w-0">
+                      <div class="text-xs font-bold text-slate-900 truncate">កាបូបស្បែកពិតបុរស Minimalist</div>
+                      <div class="text-[10px] text-slate-500 mt-0.5">0% ថ្លៃសេវាកម្ម • ប្រាក់កក់នៅក្នុង QR App</div>
+                      <div class="flex items-center justify-between mt-1.5 gap-2">
+                        <span class="text-xs font-bold text-emerald-600">$45.00</span>
+                        <span id="seller-status-badge" class="text-[9.5px] px-2 py-0.5 rounded-full font-semibold bg-amber-100 text-amber-800 truncate">រង់ចាំរូបវេចខ្ចប់</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== SCREEN 6: PROFILE & LOGIN (គណនី) ==================== -->
+          <div id="screen-profile" class="hidden flex-1 overflow-y-auto no-scrollbar animate-fadeIn pb-6">
+            <!-- LOGIN VIEW -->
+            <div id="profile-login-view" class="min-h-full flex flex-col">
+              <div class="bg-gradient-to-br from-blue-700 via-blue-600 to-blue-800 text-white px-5 pt-7 pb-10 rounded-b-[32px] text-center shadow-sm">
+                <div class="w-16 h-16 rounded-2xl bg-white text-blue-700 flex items-center justify-center mx-auto shadow-md mb-3">
+                  <i class="fa-solid fa-shield-halved text-3xl"></i>
+                </div>
+                <h2 class="text-lg font-bold">ចូលប្រើប្រាស់ ទុកចិត្ត</h2>
+                <p class="text-[11px] text-blue-100 mt-1">ទិញ-លក់ដោយសុវត្ថិភាព និងទំនុកចិត្តខ្ពស់</p>
+              </div>
+
+              <div class="px-4 -mt-5 space-y-3.5 pb-6">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
+                  <!-- 1. Login with Facebook -->
+                  <button type="button" onclick="handleSocialLogin('Facebook')" class="w-full bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold text-xs py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-facebook text-sm"></i>
+                    <span>ចូលជាមួយ Facebook</span>
+                  </button>
+
+                  <!-- 2. Login with Telegram -->
+                  <button type="button" onclick="handleSocialLogin('Telegram')" class="w-full bg-[#0088CC] hover:bg-[#007AB8] text-white font-bold text-xs py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-telegram text-sm"></i>
+                    <span>ចូលជាមួយ Telegram</span>
+                  </button>
+
+                  <div class="flex items-center gap-2 py-0.5">
+                    <div class="flex-1 h-px bg-slate-200"></div>
+                    <span class="text-[10px] font-semibold text-slate-400">ឬ</span>
+                    <div class="flex-1 h-px bg-slate-200"></div>
+                  </div>
+
+                  <!-- 3. Login with Phone Number & Password -->
+                  <form onsubmit="handlePhoneLogin(event)" class="space-y-2.5">
+                    <label class="block text-[11px] font-bold text-slate-700">ចូលជាមួយលេខទូរស័ព្ទ</label>
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-400 focus-within:bg-white transition">
+                      <span class="text-xs font-bold text-slate-600 pr-2 border-r border-slate-300">+855</span>
+                      <input
+                        id="login-phone-input"
+                        type="tel"
+                        placeholder="012 345 678"
+                        class="flex-1 bg-transparent text-xs text-slate-800 pl-2.5 focus:outline-none"
+                      />
+                    </div>
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-400 focus-within:bg-white transition">
+                      <i class="fa-solid fa-lock text-slate-400 text-xs pr-2"></i>
+                      <input
+                        id="login-password-input"
+                        type="password"
+                        placeholder="បញ្ចូលលេខកូដ (Password)"
+                        class="flex-1 bg-transparent text-xs text-slate-800 focus:outline-none"
+                      />
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+                      <i class="fa-solid fa-right-to-bracket text-xs"></i>
+                      <span>ចូលជាមួយលេខទូរស័ព្ទ</span>
+                    </button>
+                  </form>
+
+                  <div class="text-center pt-1 text-[11px] text-slate-600">
+                    មិនទាន់មានគណនី?
+                    <button type="button" onclick="openRegisterView()" class="text-blue-600 font-bold hover:underline ml-1">
+                      បង្កើតគណនី
+                    </button>
+                  </div>
+                </div>
+
+                <div class="bg-blue-50/80 border border-blue-100 rounded-2xl p-3 text-[10.5px] text-blue-900 text-center leading-relaxed">
+                  <i class="fa-solid fa-lock text-blue-600 mr-1"></i>
+                  ព័ត៌មានគណនីរបស់អ្នកត្រូវបានការពារដោយសុវត្ថិភាពខ្ពស់
+                </div>
+              </div>
+            </div>
+
+            <!-- REGISTER VIEW (បង្កើតគណនីថ្មី) -->
+            <div id="profile-register-view" class="hidden min-h-full flex flex-col">
+              <div class="bg-gradient-to-br from-blue-700 via-blue-600 to-blue-800 text-white px-5 pt-6 pb-9 rounded-b-[32px] text-center shadow-sm relative">
+                <button onclick="openLoginView()" title="ត្រឡប់ក្រោយ" class="absolute left-4 top-5 w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition">
+                  <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+                <div class="w-14 h-14 rounded-2xl bg-white text-blue-700 flex items-center justify-center mx-auto shadow-md mb-2.5">
+                  <i class="fa-solid fa-user-plus text-2xl"></i>
+                </div>
+                <h2 class="text-lg font-bold">បង្កើតគណនីថ្មី</h2>
+                <p class="text-[11px] text-blue-100 mt-0.5">ចុះឈ្មោះដោយប្រើលេខទូរស័ព្ទ និង OTP</p>
+              </div>
+
+              <div class="px-4 -mt-5 relative z-10 space-y-3.5 pb-6">
+                <form onsubmit="handleRegisterSubmit(event)" class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-3">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">លេខទូរស័ព្ទ</label>
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-400 focus-within:bg-white transition">
+                      <span class="text-xs font-bold text-slate-600 pr-2 border-r border-slate-300">+855</span>
+                      <input
+                        id="reg-phone-input"
+                        type="tel"
+                        placeholder="012 345 678"
+                        class="flex-1 bg-transparent text-xs text-slate-800 pl-2.5 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">លេខកូដ (Password)</label>
+                    <div class="flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-400 focus-within:bg-white transition">
+                      <i class="fa-solid fa-lock text-slate-400 text-xs pr-2"></i>
+                      <input
+                        id="reg-password-input"
+                        type="password"
+                        placeholder="បង្កើតលេខកូដ (យ៉ាងតិច 4 ខ្ទង់)"
+                        class="flex-1 bg-transparent text-xs text-slate-800 focus:outline-none"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">លេខ OTP</label>
+                    <div class="flex items-center gap-2">
+                      <div class="flex-1 flex items-center bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 focus-within:ring-2 focus-within:ring-blue-400 focus-within:bg-white transition">
+                        <i class="fa-solid fa-shield-halved text-slate-400 text-xs pr-2"></i>
+                        <input
+                          id="reg-otp-input"
+                          type="text"
+                          maxlength="6"
+                          placeholder="បញ្ចូលលេខ OTP"
+                          class="flex-1 bg-transparent text-xs text-slate-800 focus:outline-none"
+                        />
+                      </div>
+                      <button type="button" onclick="sendDemoOtp()" class="shrink-0 bg-blue-50 hover:bg-blue-100 border border-blue-200 text-blue-700 text-[10.5px] font-bold px-3 py-2.5 rounded-xl transition">
+                        ផ្ញើ OTP
+                      </button>
+                    </div>
+                  </div>
+
+                  <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow-sm flex items-center justify-center gap-2 transition mt-1">
+                    <i class="fa-solid fa-circle-check text-xs"></i>
+                    <span>បង្កើតគណនី</span>
+                  </button>
+
+                  <div class="text-center pt-1 text-[11px] text-slate-600">
+                    មានគណនីរួចហើយ?
+                    <button type="button" onclick="openLoginView()" class="text-blue-600 font-bold hover:underline ml-1">
+                      ចូលប្រើប្រាស់
+                    </button>
+                  </div>
+                </form>
+              </div>
+            </div>
+
+            <!-- LOGGED IN: ACCOUNT VIEW -->
+            <div id="profile-logged-in-view" class="hidden">
+              <div class="bg-blue-700 text-white px-4 pt-5 pb-8 rounded-b-[28px] text-center">
+                <img src="https://placehold.co/150x150/FFFFFF/1E40AF?text=SP" class="w-16 h-16 rounded-full mx-auto border-2 border-white shadow-md" />
+                <h2 id="profile-user-name" class="text-base font-bold mt-2.5">ស៊ាន ពិសិដ្ឋ (Sean Pisith)</h2>
+                <p id="profile-user-sub" class="text-[11px] text-blue-100">សមាជិកផ្ទៀងផ្ទាត់រួច • ភ្នំពេញ</p>
+              </div>
+              <div class="px-4 -mt-4 space-y-3">
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-blue-100 space-y-2.5">
+                  <div class="text-xs font-bold text-slate-800">ស្ថានភាពគណនី</div>
+                  <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100">
+                    <span class="text-slate-600">គណនីធនាគារ</span>
+                    <span class="text-emerald-600 font-semibold"><i class="fa-solid fa-circle-check mr-1"></i>ផ្ទៀងផ្ទាត់រួច</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs py-1 border-b border-slate-100">
+                    <span class="text-slate-600">ថ្លៃសេវាកម្មលក់</span>
+                    <span class="text-blue-600 font-bold">0% (ឥតគិតថ្លៃ)</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs py-1">
+                    <span class="text-slate-600">ប្រព័ន្ធការពារប្រាក់</span>
+                    <span class="text-blue-600 font-semibold">QR របស់ App</span>
+                  </div>
+                </div>
+
+                <!-- 4 New Account Action Cards -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="openBankQrModal()" class="bg-white border border-blue-100 hover:border-blue-300 rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center gap-2 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center group-hover:scale-105 transition">
+                      <i class="fa-solid fa-qrcode text-lg"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-800 leading-tight">បញ្ចូល QR ធនាគារ</span>
+                  </button>
+
+                  <button onclick="openAddProductView()" class="bg-white border border-emerald-100 hover:border-emerald-300 rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center gap-2 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition">
+                      <i class="fa-solid fa-plus-circle text-lg"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-800 leading-tight">បញ្ចូលទំនិញ</span>
+                  </button>
+
+                  <button onclick="openMySalesView()" class="bg-white border border-indigo-100 hover:border-indigo-300 rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center gap-2 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+                      <i class="fa-solid fa-store text-lg"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-800 leading-tight">មើលការលក់</span>
+                  </button>
+
+                  <button onclick="openMyPurchasesView()" class="bg-white border border-amber-100 hover:border-amber-300 rounded-2xl p-3.5 shadow-sm flex flex-col items-center justify-center text-center gap-2 transition group">
+                    <div class="w-11 h-11 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
+                      <i class="fa-solid fa-bag-shopping text-lg"></i>
+                    </div>
+                    <span class="text-[11px] font-bold text-slate-800 leading-tight">មើលការទិញ</span>
+                  </button>
+                </div>
+
+                <button onclick="handleLogout()" class="w-full bg-red-50 border border-red-200 text-red-600 font-bold text-xs py-3 rounded-2xl flex items-center justify-center gap-2 hover:bg-red-100 transition">
+                  <i class="fa-solid fa-right-from-bracket"></i> ចាកចេញពីគណនី (Logout)
+                </button>
+              </div>
+            </div>
+
+            <!-- SUB-VIEW 1: ADD / EDIT PRODUCT (បញ្ចូលទំនិញ) -->
+            <div id="profile-add-product-view" class="hidden pb-6">
+              <div class="sticky top-0 z-10 bg-white border-b border-slate-100 px-4 py-3 flex items-center gap-3 shadow-sm">
+                <button onclick="backToAccountMain()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 shrink-0 transition">
+                  <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+                <h2 id="add-product-title" class="text-sm font-bold text-slate-900">បញ្ចូលទំនិញថ្មី</h2>
+              </div>
+
+              <form onsubmit="handleSaveProduct(event)" class="p-4 space-y-3.5">
+                <input type="hidden" id="prod-edit-id" value="" />
+
+                <!-- 1. Category -->
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ប្រភេទទំនិញ *</label>
+                  <select id="prod-category" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <option value="electronics">អេឡិចត្រូនិក</option>
+                    <option value="phones">ទូរស័ព្ទ &amp; ថេប្លេត</option>
+                    <option value="fashion">សម្លៀកបំពាក់</option>
+                    <option value="accessories">គ្រឿងបន្លាស់</option>
+                    <option value="shoes">ស្បែកជើង</option>
+                    <option value="bags">កាបូប</option>
+                  </select>
+                </div>
+
+                <!-- 2. Product Name -->
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ឈ្មោះទំនិញ *</label>
+                  <input id="prod-name" type="text" placeholder="ឧ. iPhone 15 Pro Max 256GB" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                </div>
+
+                <!-- 3. Images (Up to 10 photos) -->
+                <div>
+                  <div class="flex items-center justify-between mb-1">
+                    <label class="text-[11px] font-bold text-slate-700">រូបភាពទំនិញ (អាចបញ្ចូលបាន 10 សន្លឹក)</label>
+                    <span id="prod-images-count" class="text-[10px] font-bold text-blue-600">0/10</span>
+                  </div>
+                  <input type="file" id="prod-images-input" accept="image/*" multiple class="hidden" onchange="handleProductImagesSelect(event)" />
+                  <div class="bg-white border border-dashed border-blue-300 rounded-2xl p-3 space-y-2.5">
+                    <button type="button" onclick="document.getElementById('prod-images-input').click()" class="w-full py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 text-xs font-bold flex items-center justify-center gap-2 transition">
+                      <i class="fa-solid fa-cloud-arrow-up"></i> ជ្រើសរើសរូបភាព (អតិបរមា 10 សន្លឹក)
+                    </button>
+                    <div id="prod-images-preview" class="grid grid-cols-5 gap-1.5 hidden"></div>
+                  </div>
+                </div>
+
+                <!-- 4. Price & Stock -->
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">តម្លៃ ($) *</label>
+                    <input id="prod-price" type="number" step="0.01" min="0" placeholder="0.00" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                  </div>
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">ចំនួនស្តុក *</label>
+                    <input id="prod-stock" type="number" min="1" value="1" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                  </div>
+                </div>
+
+                <!-- 5. Condition -->
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ស្ថានភាពទំនិញ (Condition) *</label>
+                  <select id="prod-condition" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                    <option value="ថ្មី 100%">ថ្មី 100% (New)</option>
+                    <option value="ថ្មីកេះ">ថ្មីកេះ (Brand New)</option>
+                    <option value="99% ស្អាត">99% ស្អាត (Like New)</option>
+                    <option value="98% ស្អាត">98% ស្អាត (Used Good)</option>
+                  </select>
+                </div>
+
+                <!-- 6. Location -->
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ទីតាំង *</label>
+                  <input id="prod-location" type="text" placeholder="ឧ. ទួលគោក, ភ្នំពេញ" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                </div>
+
+                <!-- 7. Phone Number -->
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">លេខទូរស័ព្ទទំនាក់ទំនង *</label>
+                  <input id="prod-phone" type="tel" placeholder="ឧ. 012 345 678" class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+                </div>
+
+                <!-- 8. Description -->
+                <div>
+                  <label class="block text-[11px] font-bold text-slate-700 mb-1">ការពណ៌នាអំពីទំនិញ</label>
+                  <textarea id="prod-desc" rows="3" placeholder="សរសេរព័ត៌មានលម្អិតអំពីទំនិញ..." class="w-full bg-white border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400 resize-none"></textarea>
+                </div>
+
+                <button type="submit" id="btn-save-product" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3.5 rounded-2xl shadow-md flex items-center justify-center gap-2 transition">
+                  <i class="fa-solid fa-paper-plane"></i> ផុសលក់ទំនិញ
+                </button>
+              </form>
+            </div>
+
+            <!-- SUB-VIEW 2: MY SALES / POSTED PRODUCTS (មើលការលក់) -->
+            <div id="profile-my-sales-view" class="hidden pb-6">
+              <div class="sticky top-0 z-10 bg-white border-b border-slate-100 px-4 py-3 flex items-center justify-between shadow-sm">
+                <div class="flex items-center gap-3">
+                  <button onclick="backToAccountMain()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 shrink-0 transition">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                  </button>
+                  <h2 class="text-sm font-bold text-slate-900">ទំនិញដែលបានផុស (ការលក់)</h2>
+                </div>
+                <button onclick="openAddProductView()" class="bg-blue-600 text-white text-[10px] font-bold px-2.5 py-1.5 rounded-xl flex items-center gap-1">
+                  <i class="fa-solid fa-plus"></i> បន្ថែម
+                </button>
+              </div>
+              <div id="my-sales-list" class="p-4 space-y-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+
+            <!-- SUB-VIEW 3: MY PURCHASES HISTORY (មើលការទិញ) -->
+            <div id="profile-my-purchases-view" class="hidden pb-6">
+              <div class="sticky top-0 z-10 bg-white border-b border-slate-100 px-4 py-3 flex items-center gap-3 shadow-sm">
+                <button onclick="backToAccountMain()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-700 shrink-0 transition">
+                  <i class="fa-solid fa-arrow-left text-xs"></i>
+                </button>
+                <h2 class="text-sm font-bold text-slate-900">ប្រវត្តិទំនិញដែលធ្លាប់ទិញ</h2>
+              </div>
+              <div id="my-purchases-list" class="p-4 space-y-3">
+                <!-- Populated by JS -->
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- ==================== BOTTOM NAVIGATION BAR (Normal Flex Flow, NEVER Overlaps Content) ==================== -->
+        <nav id="bottom-nav" class="shrink-0 bg-white border-t border-slate-200/80 px-1 pt-2 pb-4 flex items-end justify-around z-20 shadow-[0_-4px_20px_rgba(15,23,42,0.05)]">
+          <button onclick="switchTab('home')" id="nav-home" class="nav-btn flex flex-col items-center gap-1 text-blue-600 w-14">
+            <i class="fa-solid fa-house text-base"></i>
+            <span class="text-[9.5px] font-bold">ទំព័រដើម</span>
+          </button>
+          <button onclick="switchTab('chat-list')" id="nav-chat" class="nav-btn flex flex-col items-center gap-1 text-slate-400 w-14">
+            <i class="fa-solid fa-comment-dots text-base"></i>
+            <span class="text-[9.5px] font-medium">ជជែក</span>
+          </button>
+          <!-- Center Floating-Style Add Product Button -->
+          <button onclick="openAddProductFromNav()" id="nav-add" class="flex flex-col items-center gap-1 -mt-5 w-16 group">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-blue-600 to-blue-700 text-white shadow-lg border-4 border-white flex items-center justify-center group-hover:scale-105 transition">
+              <i class="fa-solid fa-plus text-lg"></i>
+            </div>
+            <span class="text-[9.5px] font-bold text-blue-700 leading-none">បញ្ចូលទំនិញ</span>
+          </button>
+          <button onclick="switchTab('orders')" id="nav-orders" class="nav-btn flex flex-col items-center gap-1 text-slate-400 w-14 relative">
+            <span id="orders-dot" class="hidden absolute top-0 right-2.5 w-2 h-2 bg-red-500 rounded-full"></span>
+            <i class="fa-solid fa-box-open text-base"></i>
+            <span class="text-[9.5px] font-medium">តាមដាន</span>
+          </button>
+          <button onclick="switchTab('profile')" id="nav-profile" class="nav-btn flex flex-col items-center gap-1 text-slate-400 w-14">
+            <i class="fa-solid fa-user-shield text-base"></i>
+            <span class="text-[9.5px] font-medium">គណនី</span>
+          </button>
+        </nav>
+
+        <!-- ==================== MODAL 1: PAYMENT MODAL (Direct child of inner phone screen) ==================== -->
+        <div id="payment-modal" onclick="if(event.target === this) closePaymentModal()" class="hidden absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end justify-center">
+          <div class="bg-white w-full rounded-t-[28px] max-h-[85%] flex flex-col overflow-hidden shadow-2xl animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="shrink-0 px-5 pt-3 pb-2.5 border-b border-slate-100">
+              <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-bold text-blue-900">ទូទាត់តាម QR របស់ App</h3>
+                  <p class="text-[10px] text-slate-500">មិនមែន QR ផ្ទាល់ខ្លួនរបស់ម្ចាស់ហាងទេ</p>
+                </div>
+                <button onclick="closePaymentModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                  <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+              </div>
+            </div>
+            <!-- Modal Scrollable Body -->
+            <div class="flex-1 overflow-y-auto no-scrollbar p-5 space-y-3">
+              <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3 text-[10.5px] text-blue-900 leading-relaxed flex items-start gap-2">
+                <i class="fa-solid fa-lock text-blue-600 mt-0.5 shrink-0"></i>
+                <span>
+                  ប្រាក់របស់អ្នកត្រូវបានរក្សាទុកដោយសុវត្ថិភាពក្នុង <b>App ទុកចិត្ត</b> រហូតដល់អ្នកលក់ផ្ញើរូបវេចខ្ចប់ និងវិក័យប័ត្រដឹកជញ្ជូន។
+                </span>
+              </div>
+              <div class="border-2 border-blue-600 rounded-2xl p-4 text-center bg-white shadow-sm">
+                <div class="inline-flex items-center gap-1.5 bg-blue-600 text-white text-[10px] font-bold px-3 py-1 rounded-full mb-3">
+                  <i class="fa-solid fa-shield-halved"></i> TukChet Official Escrow QR
+                </div>
+                <div class="w-40 h-40 mx-auto rounded-2xl border-2 border-slate-200 bg-white p-2.5 flex items-center justify-center relative shadow-inner">
+                  <!-- Crisp High-Contrast SVG QR Code -->
+                  <svg viewBox="0 0 120 120" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="TukChet Official Escrow QR Code">
+                    <rect width="120" height="120" fill="#FFFFFF" />
+                    <!-- Top-Left Finder Pattern -->
+                    <rect x="4" y="4" width="32" height="32" rx="4" fill="#0F172A" />
+                    <rect x="9" y="9" width="22" height="22" rx="2" fill="#FFFFFF" />
+                    <rect x="14" y="14" width="12" height="12" rx="1.5" fill="#1E40AF" />
+                    <!-- Top-Right Finder Pattern -->
+                    <rect x="84" y="4" width="32" height="32" rx="4" fill="#0F172A" />
+                    <rect x="89" y="9" width="22" height="22" rx="2" fill="#FFFFFF" />
+                    <rect x="94" y="14" width="12" height="12" rx="1.5" fill="#1E40AF" />
+                    <!-- Bottom-Left Finder Pattern -->
+                    <rect x="4" y="84" width="32" height="32" rx="4" fill="#0F172A" />
+                    <rect x="9" y="89" width="22" height="22" rx="2" fill="#FFFFFF" />
+                    <rect x="14" y="94" width="12" height="12" rx="1.5" fill="#1E40AF" />
+                    <!-- Timing Patterns -->
+                    <g fill="#0F172A">
+                      <rect x="42" y="14" width="5" height="5" />
+                      <rect x="52" y="14" width="5" height="5" />
+                      <rect x="62" y="14" width="5" height="5" />
+                      <rect x="72" y="14" width="5" height="5" />
+                      <rect x="14" y="42" width="5" height="5" />
+                      <rect x="14" y="52" width="5" height="5" />
+                      <rect x="14" y="62" width="5" height="5" />
+                      <rect x="14" y="72" width="5" height="5" />
+                    </g>
+                    <!-- Alignment Pattern (Bottom-Right) -->
+                    <rect x="86" y="86" width="18" height="18" rx="2.5" fill="#0F172A" />
+                    <rect x="90" y="90" width="10" height="10" rx="1" fill="#FFFFFF" />
+                    <rect x="93" y="93" width="4" height="4" fill="#1E40AF" />
+                    <!-- Data Modules -->
+                    <g fill="#0F172A">
+                      <rect x="42" y="4" width="5" height="5" />
+                      <rect x="52" y="4" width="10" height="5" />
+                      <rect x="67" y="4" width="5" height="5" />
+                      <rect x="75" y="4" width="4" height="10" />
+                      <rect x="42" y="24" width="10" height="5" />
+                      <rect x="57" y="24" width="5" height="10" />
+                      <rect x="67" y="24" width="10" height="5" />
+                      <rect x="4" y="42" width="5" height="10" />
+                      <rect x="24" y="42" width="10" height="5" />
+                      <rect x="24" y="52" width="5" height="10" />
+                      <rect x="4" y="62" width="5" height="12" />
+                      <rect x="24" y="67" width="10" height="5" />
+                      <rect x="34" y="52" width="5" height="5" />
+                      <rect x="34" y="72" width="5" height="7" />
+                      <rect x="84" y="42" width="5" height="10" />
+                      <rect x="94" y="42" width="10" height="5" />
+                      <rect x="109" y="42" width="7" height="10" />
+                      <rect x="84" y="57" width="10" height="5" />
+                      <rect x="99" y="57" width="5" height="10" />
+                      <rect x="109" y="62" width="7" height="5" />
+                      <rect x="84" y="67" width="5" height="12" />
+                      <rect x="94" y="72" width="10" height="5" />
+                      <rect x="109" y="72" width="7" height="12" />
+                      <rect x="42" y="84" width="5" height="10" />
+                      <rect x="52" y="84" width="10" height="5" />
+                      <rect x="67" y="84" width="10" height="5" />
+                      <rect x="42" y="99" width="10" height="5" />
+                      <rect x="57" y="94" width="5" height="10" />
+                      <rect x="67" y="94" width="5" height="12" />
+                      <rect x="42" y="109" width="5" height="7" />
+                      <rect x="52" y="109" width="10" height="7" />
+                      <rect x="74" y="104" width="5" height="12" />
+                      <rect x="86" y="109" width="10" height="7" />
+                      <rect x="101" y="109" width="5" height="7" />
+                      <rect x="109" y="94" width="7" height="10" />
+                      <rect x="109" y="109" width="7" height="7" />
+                    </g>
+                  </svg>
+                  <!-- Centered TukChet Shield Badge -->
+                  <div class="absolute w-10 h-10 bg-white rounded-xl shadow-md flex items-center justify-center text-blue-700 border-2 border-blue-100">
+                    <i class="fa-solid fa-shield-halved text-lg"></i>
+                  </div>
+                </div>
+                <div id="modal-price" class="text-xl font-bold text-blue-700 mt-3">$899.00</div>
+                <div id="modal-product" class="text-[11px] text-slate-600 mt-0.5">iPhone 15 Pro Max 256GB</div>
+                <div class="text-[10px] text-emerald-600 font-semibold mt-1">ឥតគិតថ្លៃសេវាកម្ម 0%</div>
+              </div>
+            </div>
+            <!-- Modal Sticky Footer -->
+            <div class="shrink-0 pt-2 pb-5 px-5 bg-white border-t border-slate-100">
+              <button onclick="confirmPayment()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-circle-check"></i> បញ្ជាក់ការបង់ប្រាក់
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== MODAL 2: FILTER BOTTOM-SHEET (Direct child of inner phone screen) ==================== -->
+        <div id="filter-sheet-modal" onclick="if(event.target === this) closeFilterSheet()" class="hidden absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end justify-center">
+          <div class="bg-white w-full rounded-t-[28px] max-h-[85%] flex flex-col overflow-hidden shadow-2xl animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="shrink-0 px-5 pt-3 pb-3 border-b border-slate-100">
+              <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+              <div class="flex items-center justify-between">
+                <h3 id="filter-sheet-title" class="text-sm font-bold text-slate-900">ជ្រើសរើសតម្រង</h3>
+                <button onclick="closeFilterSheet()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                  <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+              </div>
+            </div>
+            <!-- Modal Scrollable Body -->
+            <div id="filter-sheet-options" class="flex-1 overflow-y-auto no-scrollbar p-4 pb-6 space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== MODAL 3: ALL CATEGORIES BOTTOM-SHEET (Direct child of inner phone screen) ==================== -->
+        <div id="all-categories-modal" onclick="if(event.target === this) closeAllCategoriesSheet()" class="hidden absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end justify-center">
+          <div class="bg-white w-full rounded-t-[28px] max-h-[85%] flex flex-col overflow-hidden shadow-2xl animate-fadeIn">
+            <!-- Modal Header -->
+            <div class="shrink-0 px-5 pt-3 pb-3 border-b border-slate-100">
+              <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  <i class="fa-solid fa-layer-group text-blue-600"></i> ប្រភេទទំនិញទាំងអស់
+                </h3>
+                <button onclick="closeAllCategoriesSheet()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                  <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+              </div>
+            </div>
+            <!-- Modal Scrollable Body -->
+            <div id="all-categories-list" class="flex-1 overflow-y-auto no-scrollbar p-4 pb-6 space-y-2">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== MODAL 4: BANK QR UPLOAD MODAL ==================== -->
+        <div id="bank-qr-modal" onclick="if(event.target === this) closeBankQrModal()" class="hidden absolute inset-0 z-50 bg-slate-900/60 backdrop-blur-[2px] flex items-end justify-center">
+          <div class="bg-white w-full rounded-t-[28px] max-h-[85%] flex flex-col overflow-hidden shadow-2xl animate-fadeIn">
+            <div class="shrink-0 px-5 pt-3 pb-3 border-b border-slate-100">
+              <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 flex items-center gap-1.5">
+                  <i class="fa-solid fa-qrcode text-blue-600"></i> បញ្ចូល QR ធនាគារ
+                </h3>
+                <button onclick="closeBankQrModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition">
+                  <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+              </div>
+            </div>
+            <form onsubmit="saveBankQr(event)" class="flex-1 overflow-y-auto no-scrollbar p-4 pb-6 space-y-3">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">ឈ្មោះធនាគារ</label>
+                <select id="bank-name-select" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400">
+                  <option value="ABA Bank">ABA Bank</option>
+                  <option value="ACLEDA Bank">ACLEDA Bank</option>
+                  <option value="Wing Bank">Wing Bank</option>
+                  <option value="Canadia Bank">Canadia Bank</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">ឈ្មោះម្ចាស់គណនី</label>
+                <input id="bank-account-name" type="text" placeholder="ឧ. SEAN PISITH" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-400" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-700 mb-1">រូបភាព QR ធនាគារ</label>
+                <input type="file" id="bank-qr-file" accept="image/*" class="hidden" onchange="previewBankQr(event)" />
+                <button type="button" onclick="document.getElementById('bank-qr-file').click()" class="w-full border-2 border-dashed border-blue-300 bg-blue-50/50 hover:bg-blue-50 rounded-2xl p-4 flex flex-col items-center justify-center gap-1.5 transition">
+                  <img id="bank-qr-preview-img" src="" class="hidden w-32 h-32 object-contain rounded-xl mb-1 border border-slate-200 bg-white" />
+                  <i id="bank-qr-upload-icon" class="fa-solid fa-cloud-arrow-up text-blue-600 text-2xl"></i>
+                  <span id="bank-qr-upload-text" class="text-xs font-bold text-blue-700">ចុចដើម្បីជ្រើសរើសរូប QR</span>
+                </button>
+              </div>
+              <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs py-3 rounded-xl shadow transition">
+                <i class="fa-solid fa-floppy-disk mr-1"></i> រក្សាទុក QR ធនាគារ
+              </button>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // Categories metadata
+    const categoriesMeta = {
+      all: { title: 'ប្រភេទទំនិញទាំងអស់', models: ['ទាំងអស់', 'iPhone', 'Samsung', 'MacBook', 'Sony', 'Nike'] },
+      electronics: { title: 'អេឡិចត្រូនិក', models: ['ទាំងអស់', 'MacBook', 'iPad', 'Laptop'] },
+      fashion: { title: 'សម្លៀកបំពាក់', models: ['ទាំងអស់', 'អាវយឺត', 'អាវក្រៅ', 'ខោ'] },
+      accessories: { title: 'គ្រឿងបន្លាស់', models: ['ទាំងអស់', 'កាស', 'ឆ្នាំងសាក', 'Case'] },
+      phones: { title: 'ទូរស័ព្ទ & ថេប្លេត', models: ['ទាំងអស់', 'iPhone', 'Samsung', 'Xiaomi'] },
+      shoes: { title: 'ស្បែកជើង', models: ['ទាំងអស់', 'Nike', 'Adidas', 'Puma'] },
+      bags: { title: 'កាបូប', models: ['ទាំងអស់', 'ស្បែកបុរស', 'កាបូបនារី', 'កាតាប'] }
+    };
+
+    const allCategoriesList = [
+      { key: 'all', name: 'ទំនិញទាំងអស់', icon: 'fa-border-all', color: 'bg-blue-50 text-blue-600' },
+      { key: 'electronics', name: 'អេឡិចត្រូនិក', icon: 'fa-laptop', color: 'bg-blue-50 text-blue-600' },
+      { key: 'fashion', name: 'សម្លៀកបំពាក់', icon: 'fa-shirt', color: 'bg-sky-50 text-sky-600' },
+      { key: 'accessories', name: 'គ្រឿងបន្លាស់', icon: 'fa-headphones', color: 'bg-indigo-50 text-indigo-600' },
+      { key: 'phones', name: 'ទូរស័ព្ទ & ថេប្លេត', icon: 'fa-mobile-screen-button', color: 'bg-violet-50 text-violet-600' },
+      { key: 'shoes', name: 'ស្បែកជើង', icon: 'fa-shoe-prints', color: 'bg-emerald-50 text-emerald-600' },
+      { key: 'bags', name: 'កាបូប', icon: 'fa-bag-shopping', color: 'bg-amber-50 text-amber-600' }
+    ];
+
+    // Mock products
+    const products = [
+      {
+        id: 1,
+        category: 'phones',
+        model: 'iPhone',
+        title: 'iPhone 15 Pro Max 256GB (Titanium)',
+        price: '$899.00',
+        priceNum: 899,
+        stock: 5,
+        location: 'ទួលគោក, ភ្នំពេញ',
+        condition: '99% ស្អាត',
+        shopAddress: 'ផ្ទះលេខ 45 ផ្លូវ 315 សង្កាត់បឹងកក់',
+        rating: '4.9 (128)',
+        seller: 'ហាង សុខា អេឡិចត្រូនិក',
+        sellerAvatar: 'https://placehold.co/100x100/1E40AF/FFFFFF?text=S',
+        img: 'https://placehold.co/600x400/DBEAFE/1E40AF?text=iPhone+15+Pro+Max',
+        desc: 'ទូរស័ព្ទស្អាត 99% ធានាជូន 6 ខែ។ មានប្រអប់ និងគ្រឿងបន្លាស់ស៊ីន។ រាល់ការទូទាត់ទាំងអស់ឆ្លងកាត់ QR របស់ App ដើម្បីសុវត្ថិភាពអ្នកទិញ។'
+      },
+      {
+        id: 2,
+        category: 'bags',
+        model: 'ស្បែកបុរស',
+        title: 'កាបូបស្បែកពិតបុរស Minimalist',
+        price: '$45.00',
+        priceNum: 45,
+        stock: 12,
+        location: 'បឹងកេងកង, ភ្នំពេញ',
+        condition: 'ថ្មី 100%',
+        shopAddress: 'ផ្លូវ 288 កែងផ្លូវ 63 បឹងកេងកង 1',
+        rating: '4.8 (74)',
+        seller: 'ម៉ូដស្ទាយ ខ្មែរ (ModStyle)',
+        sellerAvatar: 'https://placehold.co/100x100/0D6EFD/FFFFFF?text=M',
+        img: 'https://placehold.co/600x400/EFF6FF/1D4ED8?text=Leather+Bag',
+        desc: 'ស្បែកគោពិតគុណភាពខ្ពស់ ធន់នឹងទឹក។ អាចដាក់ Laptop 14 អ៊ីញបាន។ លក់ដោយឥតគិតថ្លៃសេវា 0% លើ TukChet។'
+      },
+      {
+        id: 3,
+        category: 'accessories',
+        model: 'Sony',
+        title: 'កាសឥតខ្សែ Sony WH-1000XM5',
+        price: '$265.00',
+        priceNum: 265,
+        stock: 3,
+        location: 'ចំការមន, ភ្នំពេញ',
+        condition: 'ថ្មីកេះ',
+        shopAddress: 'អគារ 12 មហាវិថីព្រះនរោត្តម',
+        rating: '5.0 (52)',
+        seller: 'TechSafe Cambodia',
+        sellerAvatar: 'https://placehold.co/100x100/1E3A8A/FFFFFF?text=T',
+        img: 'https://placehold.co/600x400/E0F2FE/0369A1?text=Sony+XM5',
+        desc: 'កាសទប់សំឡេងរំខានកម្រិតកំពូល។ ថ្មីកេះ 100% ធានាជូនពីក្រុមហ៊ុនផ្ទាល់។'
+      },
+      {
+        id: 4,
+        category: 'shoes',
+        model: 'Nike',
+        title: 'ស្បែកជើងកីឡា Nike Air Max',
+        price: '$85.00',
+        priceNum: 85,
+        stock: 8,
+        location: 'សែនសុខ, ភ្នំពេញ',
+        condition: 'ថ្មី 100%',
+        shopAddress: 'ជិតផ្សារទំនើបអ៊ីអន 2',
+        rating: '4.7 (39)',
+        seller: 'SportZone KH',
+        sellerAvatar: 'https://placehold.co/100x100/047857/FFFFFF?text=SZ',
+        img: 'https://placehold.co/600x400/ECFDF5/047857?text=Nike+Air+Max',
+        desc: 'ស្បែកជើងសុទ្ធ ទន់ស្រួលជើង មានទំហំ 39 ដល់ 44។'
+      },
+      {
+        id: 5,
+        category: 'electronics',
+        model: 'MacBook',
+        title: 'MacBook Air M2 13.6" 256GB',
+        price: '$790.00',
+        priceNum: 790,
+        stock: 2,
+        location: 'ដូនពេញ, ភ្នំពេញ',
+        condition: '99% ស្អាត',
+        shopAddress: 'មហាវិថីព្រះមុនីវង្ស',
+        rating: '4.9 (91)',
+        seller: 'ហាង សុខា អេឡិចត្រូនិក',
+        sellerAvatar: 'https://placehold.co/100x100/1E40AF/FFFFFF?text=S',
+        img: 'https://placehold.co/600x400/DBEAFE/1D4ED8?text=MacBook+Air+M2',
+        desc: 'កុំព្យូទ័រស្អាតដូចថ្មី Battery Health 98% ធានាជូន 6 ខែ។'
+      },
+      {
+        id: 6,
+        category: 'fashion',
+        model: 'អាវយឺត',
+        title: 'អាវយឺតកប្បាស Oversize Unisex',
+        price: '$15.00',
+        priceNum: 15,
+        stock: 25,
+        location: 'បឹងកេងកង, ភ្នំពេញ',
+        condition: 'ថ្មី 100%',
+        shopAddress: 'ផ្លូវ 288 បឹងកេងកង 1',
+        rating: '4.6 (210)',
+        seller: 'ម៉ូដស្ទាយ ខ្មែរ (ModStyle)',
+        sellerAvatar: 'https://placehold.co/100x100/0D6EFD/FFFFFF?text=M',
+        img: 'https://placehold.co/600x400/F0F9FF/0284C7?text=Oversize+Tee',
+        desc: 'សាច់ក្រណាត់កប្បាស 100% ត្រជាក់ស្រួលពាក់ មានច្រើនពណ៌។'
+      }
+    ];
+
+    // App State
+    let currentProduct = products[0];
+    let currentCategory = 'all';
+    let currentSubModel = 'ទាំងអស់';
+    let lastScreenBeforeDetail = 'category';
+    let chatListRole = 'buyer';
+    let currentChatRole = 'buyer';
+
+    const filterState = {
+      sort: 'default',
+      location: 'all',
+      price: 'all',
+      condition: 'all'
+    };
+
+    const filterOptionsConfig = {
+      sort: {
+        title: 'តម្រៀបតាម (Sort)',
+        defaultLabel: 'Sort',
+        options: [
+          { value: 'default', label: 'ណែនាំ (Recommended)' },
+          { value: 'price-asc', label: 'តម្លៃ៖ ទាប → ខ្ពស់' },
+          { value: 'price-desc', label: 'តម្លៃ៖ ខ្ពស់ → ទាប' }
+        ]
+      },
+      location: {
+        title: 'ជ្រើសរើសទីតាំង (Location)',
+        defaultLabel: 'Location',
+        options: [
+          { value: 'all', label: 'ទាំងអស់ (All)' },
+          { value: 'ទួលគោក', label: 'ទួលគោក, ភ្នំពេញ' },
+          { value: 'បឹងកេងកង', label: 'បឹងកេងកង, ភ្នំពេញ' },
+          { value: 'ចំការមន', label: 'ចំការមន, ភ្នំពេញ' },
+          { value: 'សែនសុខ', label: 'សែនសុខ, ភ្នំពេញ' },
+          { value: 'ដូនពេញ', label: 'ដូនពេញ, ភ្នំពេញ' }
+        ]
+      },
+      price: {
+        title: 'ជ្រើសរើសតម្លៃ (Price)',
+        defaultLabel: 'Price',
+        options: [
+          { value: 'all', label: 'ទាំងអស់ (All)' },
+          { value: 'under100', label: 'ក្រោម $100' },
+          { value: '100to500', label: '$100 - $500' },
+          { value: 'over500', label: 'លើស $500' }
+        ]
+      },
+      condition: {
+        title: 'ជ្រើសរើសស្ថានភាព (Condition)',
+        defaultLabel: 'Condition',
+        options: [
+          { value: 'all', label: 'ទាំងអស់ (All)' },
+          { value: 'ថ្មី 100%', label: 'ថ្មី 100% (New)' },
+          { value: 'ថ្មីកេះ', label: 'ថ្មីកេះ (Brand New)' },
+          { value: '99% ស្អាត', label: '99% ស្អាត (Like New)' }
+        ]
+      }
+    };
+
+    const conversations = [
+      { id: 1, role: 'buyer', name: 'ហាង សុខា អេឡិចត្រូនិក', avatar: 'https://placehold.co/100x100/1E40AF/FFFFFF?text=S', lastMsg: 'មានស្តុកស្រាប់បង! អាចបង់តាម QR App បាន', time: '7:43 PM', online: true, verified: true, unread: 0 },
+      { id: 2, role: 'buyer', name: 'ម៉ូដស្ទាយ ខ្មែរ (ModStyle)', avatar: 'https://placehold.co/100x100/0D6EFD/FFFFFF?text=M', lastMsg: 'You: តម្លៃ $45 ដឹកឥតគិតថ្លៃទេ?', time: '3:57 PM', online: true, verified: true, unread: 0 },
+      { id: 3, role: 'buyer', name: 'TechSafe Cambodia', avatar: 'https://placehold.co/100x100/1E3A8A/FFFFFF?text=T', lastMsg: 'បាទបង កាស Sony XM5 នៅសល់ 3 គ្រឿង', time: 'Wed', online: false, lastActive: '5m', verified: true, unread: 0 },
+      { id: 4, role: 'buyer', name: 'SportZone KH', avatar: 'https://placehold.co/100x100/047857/FFFFFF?text=SZ', lastMsg: 'ស្បែកជើង Nike Air Max មានទំហំ 42', time: 'Mon', online: false, lastActive: '33m', verified: true, unread: 1 },
+      { id: 5, role: 'seller', name: 'Rath Nak (អ្នកទិញ)', avatar: 'https://placehold.co/100x100/64748B/FFFFFF?text=RN', lastMsg: 'បង! កាបូបស្បែកនៅមានស្តុកទេ?', time: '8:12 PM', online: true, verified: false, unread: 2 },
+      { id: 6, role: 'seller', name: 'Sot Visal (អ្នកទិញ)', avatar: 'https://placehold.co/100x100/334155/FFFFFF?text=SV', lastMsg: 'ខ្ញុំបានបង់ប្រាក់តាម QR App រួចហើយបង', time: '1:20 PM', online: false, lastActive: '12m', verified: false, unread: 0 },
+      { id: 7, role: 'seller', name: 'Kim Heng (អ្នកទិញ)', avatar: 'https://placehold.co/100x100/475569/FFFFFF?text=KH', lastMsg: 'អរគុណបង ទទួលបានឥវ៉ាន់ហើយ', time: 'Tue', online: false, verified: false, unread: 0 }
+    ];
+
+    const chatHistory = [
+      { sender: 'seller', text: 'សួស្តីបង! អរគុណដែលបានចាប់អារម្មណ៍ទំនិញហាងខ្ញុំ។ តើបងចង់សួរព័ត៌មានអ្វីដែរ?' },
+      { sender: 'buyer', text: 'សួស្តីបង តើទំនិញនេះធានាពិតប្រាកដ និងមានស្តុកស្រាប់ទេ?' },
+      { sender: 'seller', text: 'មានស្តុកស្រាប់បង! បងអាចបង់តាម QR របស់ App ដោយទំនុកចិត្ត។' }
+    ];
+
+    // Core Navigation
+    function switchTab(tab) {
+      const screens = ['home', 'category', 'detail', 'chat-list', 'chat', 'orders', 'profile'];
+      screens.forEach(s => {
+        const el = document.getElementById(`screen-${s}`);
+        if (el) el.classList.add('hidden');
+      });
+      const target = document.getElementById(`screen-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      const bottomNav = document.getElementById('bottom-nav');
+      if (bottomNav) bottomNav.classList.toggle('hidden', tab === 'chat');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('text-blue-600');
+        btn.classList.add('text-slate-400');
+      });
+      const navMap = { home: 'nav-home', category: 'nav-home', detail: 'nav-home', 'chat-list': 'nav-chat', chat: 'nav-chat', orders: 'nav-orders', profile: 'nav-profile' };
+      const activeNav = document.getElementById(navMap[tab]);
+      if (activeNav) {
+        activeNav.classList.remove('text-slate-400');
+        activeNav.classList.add('text-blue-600');
+      }
+
+      if (tab === 'chat') renderChat();
+      if (tab === 'chat-list') renderChatList();
+      if (tab === 'orders') document.getElementById('orders-dot').classList.add('hidden');
+    }
+
+    // Home Search & Categories
+    function handleHomeSearch(e) {
+      e.preventDefault();
+      const q = document.getElementById('home-search-input').value.trim();
+      openCategory('all');
+      document.getElementById('category-search-input').value = q;
+      renderCategoryProducts();
+    }
+
+    function openCategory(catKey) {
+      currentCategory = catKey;
+      currentSubModel = 'ទាំងអស់';
+      const meta = categoriesMeta[catKey] || categoriesMeta.all;
+      document.getElementById('category-title').textContent = meta.title;
+      document.getElementById('category-search-input').value = '';
+      renderSubCategories(meta.models);
+      renderCategoryProducts();
+      switchTab('category');
+    }
+
+    function renderSubCategories(models) {
+      const row = document.getElementById('subcategory-row');
+      row.innerHTML = models.map(m => `
+        <button onclick="selectSubModel('${m}')" class="shrink-0 text-[10.5px] font-semibold px-3 py-1.5 rounded-xl border transition ${
+          currentSubModel === m
+            ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+            : 'bg-white text-slate-600 border-slate-200 hover:border-blue-300'
+        }">${m}</button>
+      `).join('');
+    }
+
+    function selectSubModel(model) {
+      currentSubModel = model;
+      const meta = categoriesMeta[currentCategory] || categoriesMeta.all;
+      renderSubCategories(meta.models);
+      renderCategoryProducts();
+    }
+
+    function renderCategoryProducts() {
+      const container = document.getElementById('category-product-list');
+      const query = document.getElementById('category-search-input').value.trim().toLowerCase();
+
+      let list = products.filter(p => {
+        const matchCat = currentCategory === 'all' || p.category === currentCategory;
+        const matchModel = currentSubModel === 'ទាំងអស់' || p.model === currentSubModel;
+        const matchQuery = !query || p.title.toLowerCase().includes(query) || p.seller.toLowerCase().includes(query);
+        const matchLoc = filterState.location === 'all' || p.location.includes(filterState.location);
+        const matchCond = filterState.condition === 'all' || p.condition === filterState.condition;
+        let matchPrice = true;
+        if (filterState.price === 'under100') matchPrice = p.priceNum < 100;
+        else if (filterState.price === '100to500') matchPrice = p.priceNum >= 100 && p.priceNum <= 500;
+        else if (filterState.price === 'over500') matchPrice = p.priceNum > 500;
+        return matchCat && matchModel && matchQuery && matchLoc && matchCond && matchPrice;
+      });
+
+      if (filterState.sort === 'price-asc') list.sort((a, b) => a.priceNum - b.priceNum);
+      else if (filterState.sort === 'price-desc') list.sort((a, b) => b.priceNum - a.priceNum);
+
+      document.getElementById('category-count').textContent = `${list.length} ទំនិញ`;
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-100">មិនមានទំនិញត្រូវតាមតម្រងទេ</div>`;
+        return;
+      }
+
+      container.innerHTML = list.map(p => `
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex gap-3 hover:border-blue-200 transition">
+          <img src="${p.img}" alt="${p.title}" class="w-24 h-24 rounded-xl object-cover shrink-0 bg-blue-50" />
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">${p.title}</div>
+              <div class="text-[10px] text-slate-500 mt-1 truncate"><i class="fa-solid fa-location-dot text-blue-500 mr-1"></i>${p.location}</div>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-2">
+              <div>
+                <div class="text-sm font-bold text-blue-600">${p.price}</div>
+                <div class="text-[9.5px] text-emerald-600 font-semibold">ស្តុក៖ ${p.stock}</div>
+              </div>
+              <button onclick="openProductDetail(${p.id})" class="bg-blue-600 hover:bg-blue-700 text-white text-[10.5px] font-bold px-3.5 py-1.5 rounded-xl shadow-sm transition">
+                មើល
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Filter Sheet Modal
+    function openFilterSheet(type) {
+      const cfg = filterOptionsConfig[type];
+      if (!cfg) return;
+      document.getElementById('filter-sheet-title').textContent = cfg.title;
+      document.getElementById('filter-sheet-options').innerHTML = cfg.options.map(opt => {
+        const active = filterState[type] === opt.value;
+        return `
+          <button onclick="selectFilterOption('${type}', '${opt.value}')" class="w-full px-4 py-3 rounded-xl border text-left text-xs font-semibold flex items-center justify-between transition ${
+            active ? 'border-blue-500 bg-blue-50 text-blue-700' : 'border-slate-100 bg-slate-50 text-slate-700 hover:bg-slate-100'
+          }">
+            <span>${opt.label}</span>
+            ${active ? '<i class="fa-solid fa-circle-check text-blue-600"></i>' : '<i class="fa-regular fa-circle text-slate-300"></i>'}
+          </button>`;
+      }).join('');
+      document.getElementById('filter-sheet-modal').classList.remove('hidden');
+    }
+
+    function closeFilterSheet() {
+      document.getElementById('filter-sheet-modal').classList.add('hidden');
+    }
+
+    function selectFilterOption(type, value) {
+      filterState[type] = value;
+      const cfg = filterOptionsConfig[type];
+      const opt = cfg.options.find(o => o.value === value);
+      const isDefault = (type === 'sort' && value === 'default') || (type !== 'sort' && value === 'all');
+      const btn = document.getElementById(`filter-${type}`);
+      const lbl = document.getElementById(`label-${type}`);
+      if (lbl) lbl.textContent = isDefault ? cfg.defaultLabel : opt.label.split(' ')[0];
+      if (btn) btn.className = isDefault
+        ? 'bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 hover:border-blue-300 transition'
+        : 'bg-blue-50 border border-blue-400 text-blue-700 text-[10px] font-bold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 transition';
+      updateResetFiltersBar();
+      closeFilterSheet();
+      renderCategoryProducts();
+    }
+
+    function updateResetFiltersBar() {
+      const anyActive = filterState.sort !== 'default' || filterState.location !== 'all' || filterState.price !== 'all' || filterState.condition !== 'all';
+      document.getElementById('reset-filters-bar').classList.toggle('hidden', !anyActive);
+    }
+
+    function resetAllFilters() {
+      filterState.sort = 'default';
+      filterState.location = 'all';
+      filterState.price = 'all';
+      filterState.condition = 'all';
+      ['sort', 'location', 'price', 'condition'].forEach(t => {
+        document.getElementById(`label-${t}`).textContent = filterOptionsConfig[t].defaultLabel;
+        document.getElementById(`filter-${t}`).className = 'bg-slate-50 border border-slate-200 text-slate-700 text-[10px] font-semibold py-2 px-1.5 rounded-xl flex items-center justify-between gap-1 hover:border-blue-300 transition';
+      });
+      updateResetFiltersBar();
+      renderCategoryProducts();
+    }
+
+    // All Categories Bottom-Sheet
+    function openAllCategoriesSheet() {
+      document.getElementById('all-categories-list').innerHTML = allCategoriesList.map(c => `
+        <button onclick="closeAllCategoriesSheet(); openCategory('${c.key}')" class="w-full p-3 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-100 hover:border-blue-200 flex items-center justify-between transition">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl ${c.color} flex items-center justify-center"><i class="fa-solid ${c.icon}"></i></div>
+            <span class="text-xs font-bold text-slate-800">${c.name}</span>
+          </div>
+          <i class="fa-solid fa-chevron-right text-slate-400 text-[10px]"></i>
+        </button>
+      `).join('');
+      document.getElementById('all-categories-modal').classList.remove('hidden');
+    }
+
+    function closeAllCategoriesSheet() {
+      document.getElementById('all-categories-modal').classList.add('hidden');
+    }
+
+    // Product Detail
+    function openProductDetail(id) {
+      const p = products.find(item => item.id === id) || products[0];
+      currentProduct = p;
+      lastScreenBeforeDetail = document.getElementById('screen-category').classList.contains('hidden') ? 'home' : 'category';
+
+      document.getElementById('detail-img').src = p.img;
+      document.getElementById('detail-title').textContent = p.title;
+      document.getElementById('detail-price').textContent = p.price;
+      document.getElementById('detail-location').textContent = p.location;
+      document.getElementById('detail-rating').textContent = p.rating;
+      document.getElementById('detail-condition').textContent = p.condition;
+      document.getElementById('detail-stock').innerHTML = `<i class="fa-solid fa-boxes-stacked text-[9px]"></i> ស្តុក៖ ${p.stock ?? 0}`;
+      document.getElementById('detail-desc').textContent = p.desc;
+      document.getElementById('detail-seller-name').textContent = p.seller;
+      document.getElementById('detail-seller-avatar').src = p.sellerAvatar;
+      document.getElementById('detail-shop-address').textContent = p.shopAddress;
+
+      document.getElementById('order-product-img').src = p.img;
+      document.getElementById('order-product-title').textContent = p.title;
+      document.getElementById('order-product-price').textContent = p.price;
+      const buyerSellerEl = document.getElementById('buyer-order-seller');
+      if (buyerSellerEl) buyerSellerEl.textContent = p.seller;
+
+      switchTab('detail');
+    }
+
+    function goBackFromDetail() {
+      switchTab(lastScreenBeforeDetail || 'category');
+    }
+
+    // Chat List & Role Separation
+    function setChatListRole(role) {
+      chatListRole = role;
+      const btnBuyer = document.getElementById('chat-list-tab-buyer');
+      const btnSeller = document.getElementById('chat-list-tab-seller');
+      const badgeBuyer = document.getElementById('badge-chat-buyer');
+      const badgeSeller = document.getElementById('badge-chat-seller');
+      const searchInput = document.getElementById('chat-list-search');
+
+      if (role === 'buyer') {
+        btnBuyer.className = 'py-2 rounded-xl text-[11px] font-bold transition bg-blue-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+        btnSeller.className = 'py-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+        badgeBuyer.className = 'bg-white/25 text-white text-[9px] px-1.5 py-0.5 rounded-full';
+        badgeSeller.className = 'bg-slate-200 text-slate-700 text-[9px] px-1.5 py-0.5 rounded-full';
+        if (searchInput) searchInput.placeholder = 'ស្វែងរកអ្នកលក់ ឬសារ...';
+      } else {
+        btnSeller.className = 'py-2 rounded-xl text-[11px] font-bold transition bg-emerald-600 text-white shadow-sm flex items-center justify-center gap-1.5';
+        btnBuyer.className = 'py-2 rounded-xl text-[11px] font-bold transition text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5';
+        badgeSeller.className = 'bg-white/25 text-white text-[9px] px-1.5 py-0.5 rounded-full';
+        badgeBuyer.className = 'bg-slate-200 text-slate-700 text-[9px] px-1.5 py-0.5 rounded-full';
+        if (searchInput) searchInput.placeholder = 'ស្វែងរកអ្នកទិញ ឬសារ...';
+      }
+      renderChatList();
+    }
+
+    function renderChatList() {
+      const container = document.getElementById('chat-list-container');
+      const queryEl = document.getElementById('chat-list-search');
+      const query = queryEl ? queryEl.value.trim().toLowerCase() : '';
+
+      document.getElementById('badge-chat-buyer').textContent = conversations.filter(c => c.role === 'buyer').length;
+      document.getElementById('badge-chat-seller').textContent = conversations.filter(c => c.role === 'seller').length;
+
+      const filtered = conversations.filter(c =>
+        c.role === chatListRole &&
+        (c.name.toLowerCase().includes(query) || c.lastMsg.toLowerCase().includes(query))
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-8 text-center text-xs text-slate-400">មិនមានការសន្ទនាដែលស្វែងរកទេ</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(c => `
+        <button onclick="openConversation(${c.id})" class="w-full px-4 py-3 flex items-center gap-3 hover:bg-blue-50/50 transition text-left">
+          <div class="relative shrink-0">
+            <img src="${c.avatar}" alt="${c.name}" class="w-12 h-12 rounded-full object-cover border border-slate-200" />
+            ${c.online
+              ? `<span class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"></span>`
+              : (c.lastActive ? `<span class="absolute -bottom-0.5 -right-0.5 bg-emerald-100 text-emerald-700 text-[8.5px] font-bold px-1 rounded-full border border-white">${c.lastActive}</span>` : '')}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-1 min-w-0">
+                <span class="text-xs ${c.unread > 0 ? 'font-bold text-slate-900' : 'font-semibold text-slate-800'} truncate">${c.name}</span>
+                ${c.verified ? '<i class="fa-solid fa-circle-check text-blue-600 text-[10px] shrink-0"></i>' : ''}
+              </div>
+              <span class="text-[10px] ${c.unread > 0 ? 'text-blue-600 font-bold' : 'text-slate-400'} shrink-0">${c.time}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 mt-0.5">
+              <p class="text-[11px] ${c.unread > 0 ? 'text-slate-900 font-semibold' : 'text-slate-500'} truncate">${c.lastMsg}</p>
+              ${c.unread > 0 ? `<span class="w-4 h-4 rounded-full bg-blue-600 text-white text-[9px] font-bold flex items-center justify-center shrink-0">${c.unread}</span>` : ''}
+            </div>
+          </div>
+        </button>
+      `).join('');
+    }
+
+    function openConversation(id) {
+      const conv = conversations.find(c => c.id === id);
+      if (conv) {
+        conv.unread = 0;
+        chatListRole = conv.role;
+        currentChatRole = conv.role;
+        document.getElementById('chat-seller-name').textContent = conv.name;
+        document.getElementById('chat-seller-avatar').src = conv.avatar;
+        document.getElementById('chat-seller-verified').classList.toggle('hidden', !conv.verified);
+        applyChatRoleUI(conv.role);
+      }
+      switchTab('chat');
+    }
+
+    function openChatWithCurrent() {
+      chatListRole = 'buyer';
+      setChatListRole('buyer');
+      applyChatRoleUI('buyer');
+      document.getElementById('chat-seller-name').textContent = currentProduct.seller;
+      document.getElementById('chat-seller-avatar').src = currentProduct.sellerAvatar;
+      document.getElementById('chat-seller-verified').classList.remove('hidden');
+      switchTab('chat');
+    }
+
+    function applyChatRoleUI(role) {
+      currentChatRole = role;
+      document.getElementById('chat-buyer-action').classList.toggle('hidden', role !== 'buyer');
+      document.getElementById('chat-seller-action').classList.toggle('hidden', role !== 'seller');
+      document.getElementById('chat-quick-buyer').classList.toggle('hidden', role !== 'buyer');
+      document.getElementById('chat-quick-seller').classList.toggle('hidden', role !== 'seller');
+      document.getElementById('chat-safety-banner').classList.toggle('hidden', role !== 'buyer');
+      document.getElementById('chat-seller-tip-banner').classList.toggle('hidden', role !== 'seller');
+      document.getElementById('chat-input').placeholder = role === 'buyer'
+        ? 'សរសេរសារទៅកាន់អ្នកលក់...'
+        : 'សរសេរសារឆ្លើយតបអ្នកទិញ...';
+    }
+
+    function sendSellerOffer() {
+      chatHistory.push({ sender: 'offer', title: currentProduct.title, price: currentProduct.price });
+      renderChat();
+      showToast('បានផ្ញើសំណើបង់ប្រាក់ទៅអ្នកទិញ!', 'success');
+    }
+
+    function renderChat() {
+      const box = document.getElementById('chat-messages');
+      box.innerHTML = chatHistory.map(m => {
+        if (m.sender === 'offer') {
+          return `
+            <div class="flex ${currentChatRole === 'seller' ? 'justify-end' : 'justify-start'}">
+              <div class="bg-white border-2 border-blue-200 rounded-2xl p-3 max-w-[82%] shadow-sm space-y-2">
+                <div class="text-[10px] font-bold text-blue-700 flex items-center gap-1">
+                  <i class="fa-solid fa-tag"></i> សំណើបង់ប្រាក់ (Escrow Offer)
+                </div>
+                <div class="text-xs font-bold text-slate-900 leading-snug">${m.title}</div>
+                <div class="text-sm font-bold text-blue-600">${m.price}</div>
+                ${currentChatRole === 'buyer'
+                  ? `<button onclick="openPaymentModal()" class="w-full bg-blue-600 hover:bg-blue-700 text-white text-[10.5px] font-bold py-2 rounded-xl transition flex items-center justify-center gap-1"><i class="fa-solid fa-qrcode"></i> បង់ប្រាក់តាម QR App</button>`
+                  : `<div class="text-[10px] text-emerald-600 font-semibold text-center bg-emerald-50 py-1.5 rounded-lg">បានផ្ញើទៅអ្នកទិញរួចរាល់</div>`}
+              </div>
+            </div>`;
+        }
+        const isMe = m.sender === currentChatRole;
+        const bubbleClass = isMe
+          ? `${currentChatRole === 'seller' ? 'bg-emerald-600' : 'bg-blue-600'} text-white rounded-2xl rounded-tr-sm`
+          : 'bg-white text-slate-700 border border-slate-100 rounded-2xl rounded-tl-sm';
+
+        if (m.img) {
+          return `
+            <div class="flex ${isMe ? 'justify-end' : 'justify-start'}">
+              <div class="${bubbleClass} p-1.5 max-w-[75%] shadow-sm overflow-hidden">
+                <img src="${m.img}" alt="Sent photo" class="rounded-xl max-h-52 w-full object-cover" />
+                ${m.text ? `<div class="text-[11px] px-2 pt-1.5 pb-0.5 leading-relaxed">${m.text}</div>` : ''}
+              </div>
+            </div>`;
+        }
+
+        return isMe
+          ? `<div class="flex justify-end"><div class="${bubbleClass} text-xs px-3.5 py-2.5 max-w-[80%] shadow-sm leading-relaxed">${m.text}</div></div>`
+          : `<div class="flex justify-start"><div class="${bubbleClass} text-xs px-3.5 py-2.5 max-w-[80%] shadow-sm leading-relaxed">${m.text}</div></div>`;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function toggleEmojiPicker() {
+      const picker = document.getElementById('emoji-picker');
+      picker.classList.toggle('hidden');
+    }
+
+    function hideEmojiPicker() {
+      const picker = document.getElementById('emoji-picker');
+      if (picker) picker.classList.add('hidden');
+    }
+
+    function appendEmoji(emoji) {
+      const input = document.getElementById('chat-input');
+      input.value += emoji;
+      input.focus();
+    }
+
+    function handleImageUpload(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        chatHistory.push({ sender: currentChatRole, img: e.target.result });
+        renderChat();
+        hideEmojiPicker();
+        showToast('បានផ្ញើរូបភាពរួចរាល់!', 'success');
+
+        setTimeout(() => {
+          const replySender = currentChatRole === 'buyer' ? 'seller' : 'buyer';
+          chatHistory.push({
+            sender: replySender,
+            text: 'បាទ/ចាសបង! ខ្ញុំបានទទួលរូបភាពហើយ អរគុណ 🙏'
+          });
+          renderChat();
+        }, 900);
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function handleSendMessage(e) {
+      e.preventDefault();
+      hideEmojiPicker();
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+      chatHistory.push({ sender: currentChatRole, text });
+      input.value = '';
+      renderChat();
+
+      setTimeout(() => {
+        const replySender = currentChatRole === 'buyer' ? 'seller' : 'buyer';
+        const replyText = currentChatRole === 'buyer'
+          ? 'បាទ/ចាសបង! ខ្ញុំទទួលបានសារហើយ។ សូមបងទូទាត់តាម QR របស់ App ដើម្បីឱ្យខ្ញុំរៀបចំវេចខ្ចប់ជូន។'
+          : 'បាទ/ចាសបង អរគុណ! ខ្ញុំនឹងពិនិត្យមើល និងបង់ប្រាក់តាម QR App។';
+        chatHistory.push({ sender: replySender, text: replyText });
+        renderChat();
+      }, 900);
+    }
+
+    function sendQuickReply(text) {
+      document.getElementById('chat-input').value = text;
+      handleSendMessage(new Event('submit'));
+    }
+
+    // Payment Modal (App Escrow QR)
+    function openPaymentModal() {
+      document.getElementById('modal-price').textContent = currentProduct.price;
+      document.getElementById('modal-product').textContent = currentProduct.title;
+      document.getElementById('payment-modal').classList.remove('hidden');
+    }
+
+    function closePaymentModal() {
+      document.getElementById('payment-modal').classList.add('hidden');
+    }
+
+    function confirmPayment() {
+      closePaymentModal();
+      showToast('បង់ប្រាក់ចូល QR របស់ App ជោគជ័យ! ប្រាក់ត្រូវបានរក្សាទុកដោយសុវត្ថិភាព', 'success');
+      document.getElementById('orders-dot').classList.remove('hidden');
+      switchTab('orders');
+    }
+
+    // Orders & Escrow (Completely Separated Buyer vs Seller Views)
+    function setOrderRole(role) {
+      const btnBuyer = document.getElementById('toggle-buyer');
+      const btnSeller = document.getElementById('toggle-seller');
+      const headerTitle = document.getElementById('orders-header-title');
+      const headerSubtitle = document.getElementById('orders-header-subtitle');
+      const headerBadge = document.getElementById('orders-header-badge');
+
+      document.getElementById('panel-buyer').classList.toggle('hidden', role !== 'buyer');
+      document.getElementById('panel-seller').classList.toggle('hidden', role !== 'seller');
+
+      if (role === 'buyer') {
+        btnBuyer.className = 'py-2 rounded-xl text-[11px] font-bold transition bg-white text-blue-700 shadow';
+        btnSeller.className = 'py-2 rounded-xl text-[11px] font-bold transition text-blue-100 hover:text-white';
+        headerTitle.textContent = 'ការទិញរបស់ខ្ញុំ (My Purchases)';
+        headerSubtitle.textContent = 'តាមដានទំនិញដែលអ្នកបានទិញ';
+        headerBadge.textContent = 'Escrow ការពារ';
+      } else {
+        btnSeller.className = 'py-2 rounded-xl text-[11px] font-bold transition bg-white text-emerald-700 shadow';
+        btnBuyer.className = 'py-2 rounded-xl text-[11px] font-bold transition text-blue-100 hover:text-white';
+        headerTitle.textContent = 'ការលក់របស់ខ្ញុំ (My Sales)';
+        headerSubtitle.textContent = 'គ្រប់គ្រងការកុម្ម៉ង់ពីអតិថិជន';
+        headerBadge.textContent = '0% ថ្លៃសេវា';
+      }
+    }
+
+    function confirmOrderReceived() {
+      const step3Icon = document.getElementById('buyer-step3-icon');
+      step3Icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      document.getElementById('buyer-step3-title').className = 'text-xs font-bold text-slate-900';
+
+      const step4Icon = document.getElementById('buyer-step4-icon');
+      step4Icon.className = 'w-7 h-7 rounded-full bg-emerald-600 text-white flex items-center justify-center text-[11px] font-bold shrink-0 z-10 shadow-sm';
+      step4Icon.innerHTML = '<i class="fa-solid fa-check"></i>';
+      document.getElementById('buyer-step4-title').className = 'text-xs font-bold text-emerald-700';
+      document.getElementById('buyer-step4-desc').className = 'text-[10px] text-emerald-600';
+      document.getElementById('buyer-step4-desc').textContent = 'អរគុណ! អ្នកបានបញ្ជាក់ថាទទួលទំនិញរួចរាល់';
+
+      const badge = document.getElementById('buyer-status-badge');
+      badge.className = 'text-[9.5px] px-2 py-0.5 rounded-full font-semibold bg-emerald-100 text-emerald-800 truncate';
+      badge.textContent = 'បានទទួលទំនិញ';
+
+      const btn = document.getElementById('btn-confirm-received');
+      btn.disabled = true;
+      btn.className = 'w-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-xs py-3.5 rounded-2xl flex items-center justify-center gap-2 cursor-default';
+      btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> បានបញ្ជាក់ទទួលទំនិញរួចរាល់';
+
+      showToast('អរគុណ! អ្នកបានបញ្ជាក់ថាបានទទួលទំនិញរួចរាល់', 'success');
+    }
+
+    // Profile Login / Logout Handlers
+    function openRegisterView() {
+      document.getElementById('profile-login-view').classList.add('hidden');
+      document.getElementById('profile-register-view').classList.remove('hidden');
+    }
+
+    function openLoginView() {
+      document.getElementById('profile-register-view').classList.add('hidden');
+      document.getElementById('profile-login-view').classList.remove('hidden');
+    }
+
+    function sendDemoOtp() {
+      const phone = document.getElementById('reg-phone-input').value.trim();
+      if (!phone || phone.length < 8) {
+        showToast('សូមបញ្ចូលលេខទូរស័ព្ទជាមុនសិន', 'info');
+        document.getElementById('reg-phone-input').focus();
+        return;
+      }
+      showToast('បានផ្ញើលេខ OTP គំរូ៖ 123456', 'success');
+    }
+
+    function handleSocialLogin(provider) {
+      document.getElementById('profile-user-name').textContent = 'ស៊ាន ពិសិដ្ឋ (Sean Pisith)';
+      document.getElementById('profile-user-sub').textContent = `បានចូលតាមរយៈ ${provider} • ភ្នំពេញ`;
+      document.getElementById('profile-login-view').classList.add('hidden');
+      document.getElementById('profile-register-view').classList.add('hidden');
+      document.getElementById('profile-logged-in-view').classList.remove('hidden');
+      showToast(`Login ជាមួយ ${provider} ជោគជ័យ!`, 'success');
+    }
+
+    function handlePhoneLogin(e) {
+      e.preventDefault();
+      const phoneInput = document.getElementById('login-phone-input');
+      const passInput = document.getElementById('login-password-input');
+      const phone = phoneInput.value.trim();
+      const pass = passInput.value.trim();
+      if (!phone || phone.length < 8) {
+        showToast('សូមបញ្ចូលលេខទូរស័ព្ទឱ្យបានត្រឹមត្រូវ (ឧ. 012 345 678)', 'info');
+        phoneInput.focus();
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showToast('សូមបញ្ចូលលេខកូដ (យ៉ាងតិច 4 ខ្ទង់)', 'info');
+        passInput.focus();
+        return;
+      }
+      document.getElementById('profile-user-name').textContent = 'គណនី TukChet';
+      document.getElementById('profile-user-sub').textContent = `លេខទូរស័ព្ទ៖ +855 ${phone}`;
+      document.getElementById('profile-login-view').classList.add('hidden');
+      document.getElementById('profile-register-view').classList.add('hidden');
+      document.getElementById('profile-logged-in-view').classList.remove('hidden');
+      phoneInput.value = '';
+      passInput.value = '';
+      showToast('ចូលជាមួយលេខទូរស័ព្ទជោគជ័យ!', 'success');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const phoneInput = document.getElementById('reg-phone-input');
+      const passInput = document.getElementById('reg-password-input');
+      const otpInput = document.getElementById('reg-otp-input');
+      const phone = phoneInput.value.trim();
+      const pass = passInput.value.trim();
+      const otp = otpInput.value.trim();
+
+      if (!phone || phone.length < 8) {
+        showToast('សូមបញ្ចូលលេខទូរស័ព្ទឱ្យបានត្រឹមត្រូវ', 'info');
+        phoneInput.focus();
+        return;
+      }
+      if (!pass || pass.length < 4) {
+        showToast('សូមបង្កើតលេខកូដ (យ៉ាងតិច 4 ខ្ទង់)', 'info');
+        passInput.focus();
+        return;
+      }
+      if (!otp || otp.length < 4) {
+        showToast('សូមបញ្ចូលលេខ OTP (ចុច "ផ្ញើ OTP" ដើម្បីមើលលេខគំរូ)', 'info');
+        otpInput.focus();
+        return;
+      }
+
+      document.getElementById('profile-user-name').textContent = 'គណនីថ្មី (TukChet User)';
+      document.getElementById('profile-user-sub').textContent = `លេខទូរស័ព្ទ៖ +855 ${phone}`;
+      document.getElementById('profile-register-view').classList.add('hidden');
+      document.getElementById('profile-login-view').classList.add('hidden');
+      document.getElementById('profile-logged-in-view').classList.remove('hidden');
+      phoneInput.value = '';
+      passInput.value = '';
+      otpInput.value = '';
+      showToast('បង្កើតគណនីថ្មីជោគជ័យ!', 'success');
+    }
+
+    function handleLogout() {
+      document.getElementById('profile-logged-in-view').classList.add('hidden');
+      document.getElementById('profile-register-view').classList.add('hidden');
+      hideAllProfileSubViews();
+      document.getElementById('profile-login-view').classList.remove('hidden');
+      showToast('អ្នកបានចាកចេញពីគណនីរួចរាល់', 'info');
+    }
+
+    // ==================== ACCOUNT 4 FEATURES LOGIC ====================
+    let tempProductImages = [];
+
+    let myPostedProducts = [
+      {
+        id: 101,
+        category: 'bags',
+        name: 'កាបូបស្បែកពិតបុរស Minimalist',
+        price: 45,
+        stock: 5,
+        condition: 'ថ្មី 100%',
+        location: 'បឹងកេងកង, ភ្នំពេញ',
+        phone: '012 345 678',
+        desc: 'ស្បែកគោពិតគុណភាពខ្ពស់ ធន់នឹងទឹក។ អាចដាក់ Laptop 14 អ៊ីញបាន។',
+        images: ['https://placehold.co/300x300/EFF6FF/1D4ED8?text=Leather+Bag']
+      },
+      {
+        id: 102,
+        category: 'accessories',
+        name: 'កាសឥតខ្សែ Sony WH-1000XM5',
+        price: 265,
+        stock: 2,
+        condition: 'ថ្មីកេះ',
+        location: 'ចំការមន, ភ្នំពេញ',
+        phone: '012 345 678',
+        desc: 'កាសទប់សំឡេងរំខានកម្រិតកំពូល។ ថ្មីកេះ 100%។',
+        images: ['https://placehold.co/300x300/E0F2FE/0369A1?text=Sony+XM5']
+      }
+    ];
+
+    const myPurchaseHistory = [
+      {
+        id: 'TK-2026-8841',
+        name: 'iPhone 15 Pro Max 256GB (Titanium)',
+        seller: 'ហាង សុខា អេឡិចត្រូនិក',
+        price: '$899.00',
+        date: '22 Dec 2026',
+        status: 'កំពុងដឹកជញ្ជូន',
+        img: 'https://placehold.co/200x200/DBEAFE/1E40AF?text=iPhone+15'
+      },
+      {
+        id: 'TK-2026-7410',
+        name: 'ស្បែកជើងកីឡា Nike Air Max',
+        seller: 'SportZone KH',
+        price: '$85.00',
+        date: '10 Dec 2026',
+        status: 'បានទទួលរួចរាល់',
+        img: 'https://placehold.co/200x200/ECFDF5/047857?text=Nike+Air'
+      }
+    ];
+
+    function hideAllProfileSubViews() {
+      ['profile-add-product-view', 'profile-my-sales-view', 'profile-my-purchases-view'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+    }
+
+    function backToAccountMain() {
+      hideAllProfileSubViews();
+      document.getElementById('profile-logged-in-view').classList.remove('hidden');
+    }
+
+    // 1. Bank QR Modal
+    function openBankQrModal() {
+      document.getElementById('bank-qr-modal').classList.remove('hidden');
+    }
+    function closeBankQrModal() {
+      document.getElementById('bank-qr-modal').classList.add('hidden');
+    }
+    function previewBankQr(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = ev => {
+        const img = document.getElementById('bank-qr-preview-img');
+        img.src = ev.target.result;
+        img.classList.remove('hidden');
+        document.getElementById('bank-qr-upload-icon').classList.add('hidden');
+        document.getElementById('bank-qr-upload-text').textContent = 'បានជ្រើសរើសរូប QR រួចរាល់';
+      };
+      reader.readAsDataURL(file);
+    }
+    function saveBankQr(e) {
+      e.preventDefault();
+      const bank = document.getElementById('bank-name-select').value;
+      const name = document.getElementById('bank-account-name').value.trim();
+      if (!name) {
+        showToast('សូមបញ្ចូលឈ្មោះម្ចាស់គណនី', 'info');
+        return;
+      }
+      closeBankQrModal();
+      showToast(`បានរក្សាទុក QR ${bank} (${name}) ជោគជ័យ!`, 'success');
+    }
+
+    // 2. Add / Edit Product (Up to 10 images)
+    function openAddProductFromNav() {
+      // Switch to profile screen and hide login/register so the Add Product form opens directly
+      switchTab('profile');
+      document.getElementById('profile-login-view').classList.add('hidden');
+      document.getElementById('profile-register-view').classList.add('hidden');
+      openAddProductView();
+    }
+
+    function openAddProductView(editId = null) {
+      document.getElementById('profile-logged-in-view').classList.add('hidden');
+      hideAllProfileSubViews();
+      document.getElementById('profile-add-product-view').classList.remove('hidden');
+
+      if (editId) {
+        const item = myPostedProducts.find(p => p.id === editId);
+        if (item) {
+          document.getElementById('add-product-title').textContent = 'កែប្រែទំនិញ';
+          document.getElementById('btn-save-product').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> រក្សាទុកការកែប្រែ';
+          document.getElementById('prod-edit-id').value = item.id;
+          document.getElementById('prod-category').value = item.category;
+          document.getElementById('prod-name').value = item.name;
+          document.getElementById('prod-price').value = item.price;
+          document.getElementById('prod-stock').value = item.stock;
+          document.getElementById('prod-condition').value = item.condition;
+          document.getElementById('prod-location').value = item.location;
+          document.getElementById('prod-phone').value = item.phone;
+          document.getElementById('prod-desc').value = item.desc;
+          tempProductImages = [...item.images];
+          renderProductImagePreviews();
+          return;
+        }
+      }
+
+      document.getElementById('add-product-title').textContent = 'បញ្ចូលទំនិញថ្មី';
+      document.getElementById('btn-save-product').innerHTML = '<i class="fa-solid fa-paper-plane"></i> ផុសលក់ទំនិញ';
+      document.getElementById('prod-edit-id').value = '';
+      document.getElementById('prod-name').value = '';
+      document.getElementById('prod-price').value = '';
+      document.getElementById('prod-stock').value = '1';
+      document.getElementById('prod-location').value = '';
+      document.getElementById('prod-phone').value = '';
+      document.getElementById('prod-desc').value = '';
+      tempProductImages = [];
+      renderProductImagePreviews();
+    }
+
+    function handleProductImagesSelect(e) {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const remaining = 10 - tempProductImages.length;
+      if (remaining <= 0) {
+        showToast('អ្នកអាចបញ្ចូលរូបភាពបានអតិបរមា 10 សន្លឹកប៉ុណ្ណោះ!', 'info');
+        return;
+      }
+      const toLoad = files.slice(0, remaining);
+      if (files.length > remaining) {
+        showToast(`បានយកតែ ${remaining} សន្លឹកបន្ថែម (អតិបរមា 10 សន្លឹក)`, 'info');
+      }
+      toLoad.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          tempProductImages.push(ev.target.result);
+          renderProductImagePreviews();
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+    }
+
+    function removeTempProductImage(idx) {
+      tempProductImages.splice(idx, 1);
+      renderProductImagePreviews();
+    }
+
+    function renderProductImagePreviews() {
+      const grid = document.getElementById('prod-images-preview');
+      document.getElementById('prod-images-count').textContent = `${tempProductImages.length}/10`;
+      if (tempProductImages.length === 0) {
+        grid.classList.add('hidden');
+        grid.innerHTML = '';
+        return;
+      }
+      grid.classList.remove('hidden');
+      grid.innerHTML = tempProductImages.map((src, i) => `
+        <div class="relative aspect-square rounded-lg overflow-hidden border border-slate-200 bg-slate-100">
+          <img src="${src}" class="w-full h-full object-cover" />
+          <button type="button" onclick="removeTempProductImage(${i})" class="absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-red-600 text-white text-[9px] flex items-center justify-center shadow">×</button>
+        </div>
+      `).join('');
+    }
+
+    function handleSaveProduct(e) {
+      e.preventDefault();
+      const editId = document.getElementById('prod-edit-id').value;
+      const category = document.getElementById('prod-category').value;
+      const name = document.getElementById('prod-name').value.trim();
+      const price = parseFloat(document.getElementById('prod-price').value);
+      const stock = parseInt(document.getElementById('prod-stock').value, 10) || 1;
+      const condition = document.getElementById('prod-condition').value;
+      const location = document.getElementById('prod-location').value.trim();
+      const phone = document.getElementById('prod-phone').value.trim();
+      const desc = document.getElementById('prod-desc').value.trim();
+
+      if (!name || isNaN(price) || !location || !phone) {
+        showToast('សូមបំពេញ ឈ្មោះ តម្លៃ ទីតាំង និងលេខទូរស័ព្ទ!', 'info');
+        return;
+      }
+
+      const imgs = tempProductImages.length > 0
+        ? [...tempProductImages]
+        : ['https://placehold.co/300x300/DBEAFE/1E40AF?text=Product'];
+
+      if (editId) {
+        const idx = myPostedProducts.findIndex(p => p.id === parseInt(editId, 10));
+        if (idx !== -1) {
+          myPostedProducts[idx] = { ...myPostedProducts[idx], category, name, price, stock, condition, location, phone, desc, images: imgs };
+        }
+        showToast('បានកែប្រែទំនិញជោគជ័យ!', 'success');
+      } else {
+        myPostedProducts.unshift({ id: Date.now(), category, name, price, stock, condition, location, phone, desc, images: imgs });
+        showToast('បានផុសលក់ទំនិញថ្មីជោគជ័យ!', 'success');
+      }
+      openMySalesView();
+    }
+
+    // 3. My Sales View (Posted products with Edit & Delete)
+    function openMySalesView() {
+      document.getElementById('profile-logged-in-view').classList.add('hidden');
+      hideAllProfileSubViews();
+      document.getElementById('profile-my-sales-view').classList.remove('hidden');
+      renderMySalesList();
+    }
+
+    function renderMySalesList() {
+      const container = document.getElementById('my-sales-list');
+      if (myPostedProducts.length === 0) {
+        container.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-400 border border-slate-100">អ្នកមិនទាន់មានទំនិញដែលបានផុសទេ</div>`;
+        return;
+      }
+      container.innerHTML = myPostedProducts.map(p => `
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 space-y-2.5">
+          <div class="flex gap-3">
+            <img src="${p.images[0]}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-blue-50 border border-slate-100" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-slate-900 line-clamp-2 leading-snug">${p.name}</div>
+              <div class="text-sm font-bold text-blue-600 mt-1">$${Number(p.price).toFixed(2)}</div>
+              <div class="flex items-center gap-2 mt-1 text-[10px] text-slate-500">
+                <span>ស្តុក៖ <b class="text-slate-700">${p.stock}</b></span>
+                <span>• ${p.condition}</span>
+                <span>• ${p.images.length} រូប</span>
+              </div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100">
+            <button onclick="openAddProductView(${p.id})" class="bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-bold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+              <i class="fa-solid fa-pen-to-square"></i> កែប្រែ
+            </button>
+            <button onclick="deleteMyProduct(${p.id})" class="bg-red-50 hover:bg-red-100 text-red-600 text-[11px] font-bold py-2 rounded-xl flex items-center justify-center gap-1 transition">
+              <i class="fa-solid fa-trash-can"></i> លុប
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function deleteMyProduct(id) {
+      myPostedProducts = myPostedProducts.filter(p => p.id !== id);
+      renderMySalesList();
+      showToast('បានលុបទំនិញចេញពីបញ្ជីលក់រួចរាល់', 'info');
+    }
+
+    // 4. My Purchases View
+    function openMyPurchasesView() {
+      document.getElementById('profile-logged-in-view').classList.add('hidden');
+      hideAllProfileSubViews();
+      document.getElementById('profile-my-purchases-view').classList.remove('hidden');
+      const container = document.getElementById('my-purchases-list');
+      container.innerHTML = myPurchaseHistory.map(item => `
+        <div class="bg-white rounded-2xl p-3 shadow-sm border border-slate-100 flex gap-3 items-center">
+          <img src="${item.img}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-blue-50" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[9.5px] font-bold text-slate-400">#${item.id}</span>
+              <span class="text-[9.5px] font-bold px-2 py-0.5 rounded-full ${item.status.includes('បានទទួល') ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">${item.status}</span>
+            </div>
+            <div class="text-xs font-bold text-slate-900 truncate mt-0.5">${item.name}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">${item.seller} • ${item.date}</div>
+            <div class="text-xs font-bold text-blue-600 mt-1">${item.price}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Toast Notification
+    let toastTimer;
+    function showToast(msg, type = 'success') {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').className = type === 'success'
+        ? 'fa-solid fa-circle-check text-emerald-400 text-base shrink-0'
+        : 'fa-solid fa-circle-info text-blue-400 text-base shrink-0';
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSubCategories(categoriesMeta.all.models);
+      renderCategoryProducts();
+      renderChatList();
+    });
+  </script>
+</body>
+</html>
